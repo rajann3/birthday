@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>December 25th — For Shravani</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --title-font: 'Cinzel', serif;
+      --body-font: 'Plus Jakarta Sans', sans-serif;
+      --hand-font: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080612;
+      color: #f8fafc;
+      font-family: var(--body-font);
+      touch-action: none;
+    }
+
+    .title-font { font-family: var(--title-font); }
+    .hand-font { font-family: var(--hand-font); }
+
+    .glass-card {
+      background: rgba(18, 13, 36, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .parchment-modal {
+      background: linear-gradient(180deg, #fffdf9 0%, #f6ede0 100%);
+      color: #271c19;
+      border: 2px solid #d6a868;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+    }
+
+    .parchment-scroll::-webkit-scrollbar,
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .parchment-scroll::-webkit-scrollbar-thumb,
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(180, 130, 70, 0.45);
+      border-radius: 999px;
+    }
+
+    .polaroid-card {
+      background: #ffffff;
+      padding: 9px 9px 24px 9px;
+      border-radius: 10px;
+      box-shadow: 0 12px 26px rgba(20, 12, 8, 0.22);
+      border: 1px solid #efe6d8;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .polaroid-card:active, .polaroid-card:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      box-shadow: 0 18px 34px rgba(20, 12, 8, 0.32);
+      z-index: 20;
+    }
+
+    .touch-btn {
+      touch-action: none;
+      transition: transform 0.06s ease, background-color 0.1s ease, box-shadow 0.1s ease;
+    }
+    .touch-btn:active {
+      transform: scale(0.91);
+    }
+
+    @keyframes popFade {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes comboPop {
+      0% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .combo-pop {
+      animation: comboPop 0.18s ease-out;
+    }
+
+    @keyframes cinematicFadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .cinematic-overlay-enter {
+      animation: cinematicFadeIn 1.4s ease forwards;
+    }
+
+    @keyframes cineLineReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.985);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    .cine-paragraph-enter {
+      animation: cineLineReveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.02) translate(0, 0); }
+      50% { transform: scale(1.1) translate(-1.5%, -1%); }
+      100% { transform: scale(1.04) translate(1%, 0.5%); }
+    }
+    .ken-burns-bg {
+      animation: kenBurnsSlow 14s ease-in-out infinite alternate;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="relative overflow-hidden">
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="fixed top-2.5 right-2.5 z-40 flex items-center gap-1.5">
+    <button id="soundToggleBtn" aria-label="Toggle Sound" class="touch-btn bg-[#191230]/88 backdrop-blur-md border border-amber-300/45 text-amber-200 w-9 h-9 rounded-xl text-xs font-bold flex items-center justify-center shadow-lg">
+      <span id="soundIcon">🔊</span>
+    </button>
+    <button id="openCustomBtn" aria-label="Customize & Export" class="touch-btn bg-[#191230]/88 backdrop-blur-md border border-white/20 text-slate-300 hover:text-amber-200 w-9 h-9 rounded-xl text-sm font-bold flex items-center justify-center shadow-lg" title="Customize & Export">
+      <span>⚙️</span>
+    </button>
+  </div>
+
+  <!-- ==================== 1. MOBILE-FIRST LOGIN SCREEN ==================== -->
+  <div id="loginScreen" class="relative z-30 w-full h-full flex items-center justify-center p-4 bg-gradient-to-b from-[#070512] via-[#170f2e] to-[#29133b] overflow-y-auto">
+    <div id="loginStars" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <div class="glass-card rounded-3xl w-full max-w-sm p-6 sm:p-7 relative z-10 animate-pop">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-rose-500/20 border border-amber-300/40 shadow-[0_0_25px_rgba(251,191,36,0.28)] mb-3 animate-float">
+          <span class="text-2xl">👑✨</span>
+        </div>
+        <h1 class="title-font text-2xl sm:text-[26px] font-extrabold text-amber-300 tracking-wide">
+          Birthday Quest
+        </h1>
+        <p class="text-xs text-slate-300 mt-1.5 font-medium">
+          Player one, sign in to continue.
+        </p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="usernameInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-200/90 mb-1.5">
+            USERNAME (YOUR NAME)
+          </label>
+          <input
+            id="usernameInput"
+            type="text"
+            autocomplete="off"
+            autocapitalize="words"
+            placeholder="Your name"
+            class="w-full px-4 py-3 rounded-2xl bg-[#0c081c]/90 border border-purple-400/35 focus:border-amber-300 focus:outline-none text-white text-sm font-semibold placeholder-slate-500 transition"
+          />
+        </div>
+
+        <div>
+          <label for="passwordInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-200/90 mb-1.5">
+            PASSWORD (YOUR BIRTH DATE)
+          </label>
+          <input
+            id="passwordInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="DD/MM/YYYY"
+            class="w-full px-4 py-3 rounded-2xl bg-[#0c081c]/90 border border-purple-400/35 focus:border-amber-300 focus:outline-none text-white text-sm font-semibold placeholder-slate-500 transition"
+          />
+        </div>
+
+        <div id="loginError" class="hidden text-xs font-semibold text-rose-200 bg-rose-950/80 border border-rose-500/40 rounded-xl p-2.5 text-center">
+          Invalid player credentials — enter Shravani &amp; 25/12/YYYY.
+        </div>
+
+        <button
+          type="submit"
+          class="touch-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-[#1c0f08] text-sm font-extrabold tracking-widest uppercase shadow-lg shadow-amber-500/25 mt-2 cursor-pointer"
+        >
+          LOG IN
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 1B. ILLUSTRATED INTRO CUTSCENE ==================== -->
+  <div id="introScreen" class="hidden fixed inset-0 z-30 bg-gradient-to-b from-[#070512] via-[#180e30] to-[#271238] flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl w-full max-w-md p-6 sm:p-7 animate-pop text-center">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[10px] font-extrabold uppercase tracking-widest mb-4">
+        <span>25th December</span>
+        <span>•</span>
+        <span>Prologue</span>
+      </div>
+
+      <div class="space-y-3.5 text-left mb-6">
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+          <span class="text-xl shrink-0 mt-0.5">❄️</span>
+          <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+            <b class="text-sky-300">Three doors</b> stand between quiet days and what I actually wanted to say to you.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+          <span class="text-xl shrink-0 mt-0.5">⚔️</span>
+          <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+            Defeat each guardian to unlock its <b class="text-amber-300">reward crate</b>—and <b class="text-rose-300">SLASH</b> incoming energy orbs to parry them right back.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+          <span class="text-xl shrink-0 mt-0.5">🎂</span>
+          <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+            Clear the final stage on the Starlit Citadel to cut your <b class="text-pink-300">25th December</b> birthday cake.
+          </p>
+        </div>
+      </div>
+
+      <button id="startQuestBtn" class="touch-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 text-[#1c0f08] text-sm font-extrabold tracking-wide shadow-lg shadow-rose-500/20 cursor-pointer">
+        Start Quest →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 2D ANIME FIGHTING ARENA SCREEN ==================== -->
+  <div id="gameScreen" class="hidden relative w-full h-full">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Top Compact Mobile-Friendly HUD -->
+    <div class="absolute top-2.5 left-2.5 right-24 z-20 pointer-events-none flex flex-col gap-1.5">
+      <div class="bg-[#110c24]/88 backdrop-blur-md border border-white/15 rounded-2xl px-3 py-2 shadow-xl flex items-center justify-between gap-2">
+        <!-- Shravani Hearts (4 Hearts) -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+            <span id="hudPlayerName" class="text-rose-200 truncate">Shravani</span>
+            <span id="hudPlayerHpText" class="text-emerald-300 ml-1">4/4</span>
+          </div>
+          <div id="hudHeartsRow" class="flex items-center gap-1 text-sm leading-none">
+            <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+          </div>
+        </div>
+
+        <!-- Stage Badge -->
+        <div class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-300/40 text-center shrink-0">
+          <div id="hudLevelBadge" class="text-[10px] font-extrabold text-amber-300 tracking-wider">STAGE 1/3</div>
+          <div id="hudLevelSubtitle" class="text-[9px] text-slate-300 font-semibold max-w-[96px] truncate">Frost of Silence</div>
+        </div>
+
+        <!-- Boss HP + Stagger Gauge -->
+        <div id="hudBossContainer" class="flex-1 min-w-0 text-right">
+          <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+            <span id="hudBossHpText" class="text-rose-300 mr-1">240/240</span>
+            <span id="hudBossName" class="text-amber-200 truncate">Frost Warden</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-white/15">
+            <div id="hudBossHpBar" class="h-full bg-gradient-to-l from-rose-500 to-orange-400 transition-all duration-150 ml-auto" style="width: 100%"></div>
+          </div>
+          <div class="w-full h-1 bg-slate-900/90 rounded-full overflow-hidden mt-1">
+            <div id="hudBossStaggerBar" class="h-full bg-amber-300 transition-all duration-100 ml-auto" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Combo Counter & Boss Tip Row -->
+      <div class="flex items-center justify-between px-1">
+        <div id="comboBadge" class="hidden bg-gradient-to-r from-amber-400 to-rose-500 text-[#180b06] font-extrabold text-xs px-3 py-1 rounded-full shadow-lg border border-white/60">
+          <span id="comboCountText">2 HIT</span> COMBO!
+        </div>
+        <div id="actionBanner" class="hidden mx-auto bg-amber-300 text-[#1c1004] font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-lg border border-white animate-bounce text-center">
+          Walk up &amp; tap SLASH (or tap the crate)!
+        </div>
+      </div>
+    </div>
+
+    <!-- Defeat / Retry Overlay -->
+    <div id="retryOverlay" class="hidden absolute inset-0 z-30 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5">
+      <div class="glass-card rounded-3xl p-6 max-w-xs w-full text-center animate-pop">
+        <div class="text-4xl mb-2">💫</div>
+        <h3 class="title-font text-lg font-bold text-amber-300 mb-1">So Close, Shravani!</h3>
+        <p class="text-xs text-slate-300 mb-5 leading-relaxed">
+          Tip: Watch for the <b class="text-rose-300">Crimson Guard Shield</b>, jump over ground waves, and use <b class="text-fuchsia-300">DASH</b> to dodge icicles &amp; starlight beams!
+        </p>
+        <button id="retryStageBtn" class="touch-btn w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 text-[#1a0d06] font-extrabold text-sm shadow-lg cursor-pointer">
+          Try Stage Again ↻
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Keyboard Hint -->
+    <div class="hidden lg:flex absolute bottom-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none bg-[#120d26]/85 border border-white/10 rounded-full px-4 py-1 text-[11px] text-slate-300 gap-4">
+      <span><b>A / D</b> Move</span>
+      <span><b>W / ↑</b> Double Jump</span>
+      <span><b>Space / J</b> 3-Hit Slash &amp; Parry</span>
+      <span><b>Shift / K</b> Star Dash</span>
+    </div>
+
+    <!-- Ergonomic Mobile Arcade Gamepad -->
+    <div id="touchControls" class="lg:hidden absolute bottom-4 left-3 right-3 z-20 flex justify-between items-end pointer-events-none">
+      <!-- Left / Right Movement Pad -->
+      <div class="flex gap-2.5 pointer-events-auto">
+        <button id="btnLeft" aria-label="Move Left" class="touch-btn w-16 h-16 rounded-2xl bg-white/14 active:bg-white/32 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl text-white shadow-xl">
+          ◀
+        </button>
+        <button id="btnRight" aria-label="Move Right" class="touch-btn w-16 h-16 rounded-2xl bg-white/14 active:bg-white/32 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl text-white shadow-xl">
+          ▶
+        </button>
+      </div>
+
+      <!-- Jump / Dash / Slash Action Cluster -->
+      <div class="flex items-end gap-2 pointer-events-auto">
+        <div class="flex flex-col gap-2">
+          <button id="btnDash" aria-label="Star Dash" class="touch-btn w-14 h-14 rounded-2xl bg-fuchsia-500/32 active:bg-fuchsia-500/65 backdrop-blur-md border border-fuchsia-300/60 flex flex-col items-center justify-center shadow-xl relative overflow-hidden">
+            <span class="text-base leading-none">⚡</span>
+            <span class="text-[9px] font-extrabold tracking-wider text-fuchsia-100 mt-0.5">DASH</span>
+            <div id="dashCooldownFill" class="absolute inset-0 bg-black/60 origin-bottom transition-transform duration-75" style="transform: scaleY(0)"></div>
+          </button>
+          <button id="btnJump" aria-label="Double Jump" class="touch-btn w-14 h-14 rounded-2xl bg-sky-500/32 active:bg-sky-500/65 backdrop-blur-md border border-sky-300/60 flex flex-col items-center justify-center shadow-xl">
+            <span class="text-base leading-none">▲</span>
+            <span class="text-[9px] font-extrabold tracking-wider text-sky-100 mt-0.5">JUMP</span>
+          </button>
+        </div>
+
+        <button id="btnAttack" aria-label="Sword Slash" class="touch-btn w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400/70 to-rose-500/70 active:from-amber-400 active:to-rose-500 backdrop-blur-md border-2 border-amber-200 flex flex-col items-center justify-center shadow-2xl">
+          <span class="text-2xl leading-none">⚔️</span>
+          <span class="text-[10px] font-extrabold tracking-wider text-white mt-1">SLASH</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. CRATE LETTER, FINALE PHOTO/VIDEO & BLOOPER MODAL ==================== -->
+  <div id="letterModal" class="hidden fixed inset-0 z-40 bg-black/82 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="parchment-modal rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+      <!-- Header -->
+      <div class="px-5 py-3.5 bg-[#efe2ce] border-b border-[#d6a868] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span id="modalEmoji" class="text-2xl">🎁</span>
+          <div>
+            <div id="modalTag" class="text-[10px] font-extrabold uppercase tracking-widest text-amber-900/80">Crate 1 Unlocked</div>
+            <h2 id="modalTitle" class="title-font text-sm sm:text-base font-extrabold text-[#2b1a12]">25th December</h2>
+          </div>
+        </div>
+        <span id="modalBadgePill" class="text-[11px] font-bold bg-amber-900/10 text-amber-950 px-2.5 py-1 rounded-full">25 / 12</span>
+      </div>
+
+      <!-- Scrollable Letter Body -->
+      <div id="modalBody" class="p-5 sm:p-7 overflow-y-auto parchment-scroll space-y-5 flex-1">
+        <div id="letterContent" class="text-[15px] sm:text-base leading-[1.74] whitespace-pre-line font-medium text-[#2c1e18]"></div>
+
+        <div id="letterSignature" class="hand-font text-2xl sm:text-3xl text-rose-800 font-bold pt-1 text-right">
+          — Rajan
+        </div>
+
+        <!-- Finale Photo & Video Memory Wall (Only visible if media is added) -->
+        <div id="finaleGallerySection" class="hidden pt-4 border-t border-dashed border-[#cfa063]">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <h3 class="title-font text-xs sm:text-sm font-extrabold text-[#3b2316] flex items-center gap-1.5">
+              <span>📸🎬</span> Happy Birthday, Shravani
+            </h3>
+            <label class="cursor-pointer bg-rose-600 active:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow transition">
+              + Add Photos / Videos
+              <input id="quickPhotoUpload" type="file" accept="image/*,video/*" multiple class="hidden" />
+            </label>
+          </div>
+          <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-1"></div>
+        </div>
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="px-5 py-3.5 bg-[#efe2ce] border-t border-[#d6a868] flex items-center justify-between gap-3 shrink-0">
+        <button id="replayLevelBtn" class="text-xs font-bold text-amber-950/75 hover:text-amber-950 px-2 py-1.5">
+          ↻ Replay Stage
+        </button>
+        <button id="nextStageBtn" class="touch-btn px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 text-white text-xs font-extrabold tracking-wide shadow-md cursor-pointer">
+          NEXT STAGE →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3B. CINEMATIC POST-CREDITS & SLIDESHOW SCREEN ==================== -->
+  <div id="cinematicOverlay" class="hidden fixed inset-0 z-50 bg-black text-white overflow-hidden select-none">
+    <!-- Background Photo / Video Slideshow Layer -->
+    <div id="cineSlideshowLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- Atmospheric Dark Vignette for Crisp Readability -->
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/82 via-black/68 to-black/88"></div>
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at center, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.88) 100%);"></div>
+
+    <!-- Top Subtle Header & Skip/Close Control -->
+    <div class="relative z-20 flex items-center justify-between px-4 sm:px-7 pt-4 pb-2">
+      <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-extrabold tracking-[0.22em] uppercase text-amber-300/80">
+        <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+        <span id="cineHeaderTag">POST-CREDITS • 25TH DECEMBER</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="cineSkipBtn" class="touch-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-slate-200">
+          Reveal All ↓
+        </button>
+        <button id="cineCloseBtn" class="touch-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-amber-200">
+          ↺ Replay Quest
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Cinematic Message Theater -->
+    <div id="cineScrollContainer" class="relative z-10 h-[calc(100%-64px)] overflow-y-auto custom-scroll px-5 sm:px-10 pt-8 pb-28 flex flex-col items-center">
+      <div class="w-full max-w-xl text-center space-y-7 my-auto">
+        <h2 id="cineTitle" class="title-font text-lg sm:text-2xl font-extrabold text-amber-300 tracking-wider drop-shadow-[0_2px_14px_rgba(251,191,36,0.35)] opacity-0"></h2>
+
+        <div id="cineLinesContainer" class="space-y-6 text-[15px] sm:text-[17px] leading-[1.85] font-medium text-slate-100/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"></div>
+
+        <div id="cineSignature" class="hand-font text-3xl sm:text-4xl text-rose-300 font-bold pt-4 opacity-0"></div>
+
+        <div id="cineEndActions" class="pt-6 opacity-0 transition-opacity duration-1000 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="cineReplayGameBtn" class="touch-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 text-[#1c0f08] text-xs font-extrabold tracking-wider uppercase shadow-xl shadow-rose-500/20 cursor-pointer">
+            ↺ Play Again From Stage 1
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. PHOTOS, VIDEOS & MESSAGE CUSTOMIZER ==================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#18122b] border border-amber-300/35 rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+      <div class="px-5 py-4 bg-[#22193d] border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h2 class="title-font text-sm font-bold text-amber-300">Customize &amp; Shareable Export</h2>
+          <p class="text-[11px] text-slate-300 mt-0.5">Edit any letter (including the Post-Credits Blooper note) &amp; add media.</p>
+        </div>
+        <button id="closeCustomBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto custom-scroll space-y-4 text-xs">
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+          <label class="block font-bold text-emerald-300 mb-1.5">📸🎬 1. Add Photos &amp; Videos of Shravani (Stage 3 Finale)</label>
+          <input id="cfgPhotoFiles" type="file" accept="image/*,video/*" multiple class="block w-full text-xs text-slate-200 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-500 file:text-white" />
+          <p id="cfgPhotoStatus" class="text-[11px] text-slate-300 mt-1.5">Select photos or short video clips (MP4/MOV) here, then click <b>Export Shareable HTML</b> below so everything is baked directly into the file you send her.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-amber-200 mb-1">Username (Her Name)</label>
+            <input id="cfgName" type="text" class="w-full px-3 py-2 rounded-xl bg-[#0e0a1c] border border-white/15 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-amber-200 mb-1">Password (DD/MM/YYYY)</label>
+            <input id="cfgBirthDate" type="text" class="w-full px-3 py-2 rounded-xl bg-[#0e0a1c] border border-white/15 text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-amber-200 mb-1">Stage 1 Crate — Birthday Game Opener</label>
+          <textarea id="cfgLetter1" rows="3" class="w-full p-2.5 rounded-xl bg-[#0e0a1c] border border-white/15 text-white leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-rose-300 mb-1">Stage 2 Crate — Honest Apology Letter</label>
+          <textarea id="cfgLetter2" rows="5" class="w-full p-2.5 rounded-xl bg-[#0e0a1c] border border-white/15 text-white leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-pink-300 mb-1">Stage 3 Cake — Final Birthday Wish</label>
+          <textarea id="cfgLetter3" rows="3" class="w-full p-2.5 rounded-xl bg-[#0e0a1c] border border-white/15 text-white leading-relaxed"></textarea>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-400/30 space-y-2">
+          <label class="block font-bold text-purple-300">🎬 Bonus Post-Credits / Blooper Letter Title</label>
+          <input id="cfgBlooperTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-[#0e0a1c] border border-white/15 text-white" />
+          <label class="block font-bold text-purple-300 pt-1">🎬 Bonus Post-Credits / Blooper Message</label>
+          <textarea id="cfgBlooperBody" rows="6" class="w-full p-2.5 rounded-xl bg-[#0e0a1c] border border-white/15 text-white leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-[#22193d] border-t border-white/10 flex flex-wrap justify-between items-center gap-2">
+        <button id="resetConfigBtn" class="text-xs text-rose-300 hover:underline">Reset</button>
+        <div class="flex items-center gap-2">
+          <button id="exportHtmlBtn" class="touch-btn px-3.5 py-2.5 rounded-xl bg-amber-400 text-[#1c0f08] text-xs font-extrabold">
+            📦 Export Shareable HTML
+          </button>
+          <button id="saveConfigBtn" class="touch-btn px-4 py-2.5 rounded-xl bg-emerald-400 text-[#072114] text-xs font-extrabold">
+            Save ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     *  GIFT CONFIGURATION (Tailored for Shravani — 25th December)
+     * ============================================================================
+     */
+    const EMBEDDED_CONFIG = null;
+
+    const DEFAULT_CONFIG = {
+      friendName: "Shravani",
+      birthDate: "25/12/2006",
+      senderName: "Rajan",
+
+      // Stage 1 Crate: Classic Birthday Game Opener
+      letter1Title: "Crate #1 — Happy 25th December",
+      letter1Body: `Happy 25th December, Shravani,\n\nI didn't just want to send a normal text this year, so I built you a little game instead.\n\nConsider this first crate just the warm-up. Two more stages are waiting ahead, and each one holds something I really wanted to tell you. Keep going.`,
+
+      // Stage 2 Crate: Raw, grounded apology in Rajan's honest voice
+      letter2Title: "Crate #2 — What I Needed To Say",
+      letter2Body: `Shravani,\n\nI know we barely talked over the last few days, and I know it's because of how I acted. I was distant, ignorant, and honestly just avoidant when I shouldn't have been.\n\nLooking back at our fights, I've disappointed you way too many times. Calling you delusional, telling you that you were hallucinating, brushing off how you felt—that was completely messed up of me. And in our recent fight, saying "I'll never call you" and telling you "you're not deserving"—I shouldn't have ever said that to you. Not even out of anger.\n\nYou didn't deserve any of that, and I'm not going to make excuses for it or put it on you. I'm genuinely sorry for hurting you and making you feel like that. You matter a lot to me, and I really want to do better.`,
+
+      // Stage 3 Finale: Cake Cut + Final Birthday Wish + Photo & Video Wall
+      letter3Title: "🎂 Happy Birthday, Shravani!",
+      letter3Body: `You beat every boss and cut the cake.\n\nHappy Birthday once again, Shravani. I hope 25th December treats you right and this year brings you everything you've been wanting—peace, good days, and zero stress.\n\nHave the best birthday today.`,
+
+      // Bonus Post-Credits / Blooper Letter (Appears right after the Stage 3 Finale!)
+      blooperTitle: "🎬 Post-Credits Scene — One Last Note",
+      blooperBody: `Shravani,\n\nOkay, real talk after the credits roll—you mean way more to me than I usually show or know how to put into words. Sometimes I try to explain how important you are to me, and nothing I say really feels enough—you’ve genuinely become such a huge part of my life that I can’t imagine my days feeling the same without you around.\n\nBefore we got this close, I honestly didn’t think one person could matter to me this much. You’re still the first person I want to tell when something good happens, the person I think of when I’m having a rough day, and the person I naturally look for without even thinking about it. I hope you never forget how much you actually matter to me, especially on the days when you start overthinking or feel like you’re not enough. You’re appreciated way more than you realize.\n\nI genuinely value who you are—your heart, the way you think, your kindness, and all the little things that make you, you. Even the things you look at as flaws are things I’d never want to change about you. Your happiness will always matter to me. I always find myself wondering if you’re okay, if you’ve eaten properly, if you’re tired, or if something’s bothering you—not because I have to, just because caring about you comes naturally to me.\n\nThank you for every moment we’ve shared, every laugh, every random conversation, and every memory we’ve made so far. Whether you realize it or not, having you in my life has made me so much happier and changed me in ways I’ll always be grateful for.\n\nIf there’s one thing I want you to always remember, it’s this: you’ll never be "just another person" to me. No matter where life takes us, you’ll always have a place in my life that nobody else can ever replace. I’m really lucky to have you as my best friend, and I hope you never forget how deeply valued and appreciated you are by me.`,
+
+      photos: []
+    };
+
+    let CONFIG = EMBEDDED_CONFIG
+      ? JSON.parse(JSON.stringify(EMBEDDED_CONFIG))
+      : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+    if (!EMBEDDED_CONFIG) {
+      try {
+        const saved = localStorage.getItem("shravani_bday_quest_v5");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          CONFIG = { ...CONFIG, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem("shravani_bday_quest_v5", JSON.stringify(CONFIG));
+      } catch (e) {}
+    }
+
+    /**
+     * ============================================================================
+     *  PROCEDURAL WEB AUDIO SYNTHESIZER (Stage-Adaptive Music Box + Crisp SFX)
+     * ============================================================================
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.bgmTimer = null;
+        this.step = 0;
+        this.currentStage = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      }
+
+      startBGM(stage = 0) {
+        this.currentStage = stage;
+        this.init();
+        if (this.bgmTimer) clearInterval(this.bgmTimer);
+        this.step = 0;
+
+        const patterns = [
+          { tempo: 380, type: "sine", vol: 0.04, notes: [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33, 698.46, 880.0, 1046.5, 880.0, 783.99, 659.25, 587.33, 523.25] },
+          { tempo: 330, type: "sine", vol: 0.042, notes: [392.0, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.0, 523.25, 659.25, 783.99, 659.25, 587.33, 493.88, 440.0, 392.0] },
+          { tempo: 310, type: "triangle", vol: 0.036, notes: [587.33, 739.99, 880.0, 1174.66, 987.77, 880.0, 739.99, 659.25, 783.99, 987.77, 1174.66, 987.77, 880.0, 739.99, 659.25, 587.33] }
+        ];
+
+        const pat = patterns[stage] || patterns[0];
+        this.bgmTimer = setInterval(() => {
+          if (this.muted || !this.ctx || gameScreen.classList.contains("hidden")) return;
+          const cineOpen = !document.getElementById("cinematicOverlay").classList.contains("hidden");
+          if (!letterModal.classList.contains("hidden") && !cineOpen) return;
+          const freq = pat.notes[this.step % pat.notes.length];
+          this.step++;
+          if (freq > 0) {
+            this.tone(freq, pat.type, pat.tempo / 1000 * 1.45, pat.vol);
+          }
+        }, pat.tempo);
+      }
+
+      tone(freq, type = "triangle", dur = 0.12, vol = 0.12, endFreq = null) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      }
+
+      slash(combo = 0) {
+        const pitches = [600, 740, 920];
+        this.tone(pitches[combo % 3], "triangle", 0.12, 0.14, 180);
+      }
+      parry() {
+        this.tone(1046.5, "sine", 0.18, 0.2, 1567.98);
+        setTimeout(() => this.tone(1318.5, "triangle", 0.22, 0.16), 55);
+      }
+      dash() { this.tone(330, "sine", 0.18, 0.15, 920); }
+      hit() { this.tone(145, "sawtooth", 0.13, 0.16, 65); }
+      playerHurt() { this.tone(190, "square", 0.16, 0.14, 85); }
+      jump(isDouble = false) { this.tone(isDouble ? 420 : 280, "sine", 0.14, 0.1, isDouble ? 760 : 540); }
+      heal() {
+        this.tone(523.25, "sine", 0.1, 0.12);
+        setTimeout(() => this.tone(659.25, "sine", 0.14, 0.12), 75);
+      }
+      unlock() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+          setTimeout(() => this.tone(n, "triangle", 0.2, 0.15), i * 80);
+        });
+      }
+      birthdayTune() {
+        const notes = [
+          [261.63, 0.17], [261.63, 0.17], [293.66, 0.34], [261.63, 0.34], [349.23, 0.34], [329.63, 0.55],
+          [261.63, 0.17], [261.63, 0.17], [293.66, 0.34], [261.63, 0.34], [392.00, 0.34], [349.23, 0.55]
+        ];
+        let t = 0;
+        notes.forEach(([f, d]) => {
+          setTimeout(() => this.tone(f, "triangle", d * 0.9, 0.16), t * 1000);
+          t += d + 0.04;
+        });
+      }
+    }
+    const sfx = new SoundEngine();
+
+    /**
+     * ============================================================================
+     *  LOGIN & CUSTOMIZER UI (Supports Photos + Videos + Blooper Letter!)
+     * ============================================================================
+     */
+    const loginScreen = document.getElementById("loginScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const loginForm = document.getElementById("loginForm");
+    const usernameInput = document.getElementById("usernameInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginError = document.getElementById("loginError");
+
+    const loginStars = document.getElementById("loginStars");
+    for (let i = 0; i < 45; i++) {
+      const st = document.createElement("div");
+      st.className = "absolute rounded-full bg-white animate-pulse";
+      const sz = Math.random() * 2.5 + 1.5;
+      st.style.width = `${sz}px`;
+      st.style.height = `${sz}px`;
+      st.style.left = `${Math.random() * 100}%`;
+      st.style.top = `${Math.random() * 100}%`;
+      st.style.opacity = (Math.random() * 0.65 + 0.2).toFixed(2);
+      st.style.animationDuration = `${(Math.random() * 2 + 1.5).toFixed(1)}s`;
+      loginStars.appendChild(st);
+    }
+
+    function digitsOnly(str) {
+      return (str || "").replace(/[^0-9]/g, "");
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sfx.init();
+      const nameVal = usernameInput.value.trim().toLowerCase();
+      const targetName = CONFIG.friendName.trim().toLowerCase();
+
+      const passVal = passwordInput.value.trim().toLowerCase();
+      const passDigits = digitsOnly(passVal);
+      const targetDigits = digitsOnly(CONFIG.birthDate);
+
+      const validPass =
+        passVal === CONFIG.birthDate.trim().toLowerCase() ||
+        (targetDigits.length >= 4 && passDigits === targetDigits) ||
+        passDigits.startsWith("2512") ||
+        (passVal.includes("25") && (passVal.includes("12") || passVal.includes("dec")));
+
+      if (nameVal === targetName && validPass) {
+        loginError.classList.add("hidden");
+        sfx.unlock();
+        loginScreen.classList.add("hidden");
+        document.getElementById("introScreen").classList.remove("hidden");
+      } else {
+        sfx.playerHurt();
+        loginError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("startQuestBtn").addEventListener("click", () => {
+      sfx.init();
+      sfx.slash(2);
+      document.getElementById("introScreen").classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      startGame();
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      sfx.muted = !sfx.muted;
+      document.getElementById("soundIcon").textContent = sfx.muted ? "🔇" : "🔊";
+    });
+
+    // Customizer Modal
+    const customModal = document.getElementById("customModal");
+    document.getElementById("openCustomBtn").addEventListener("click", () => {
+      document.getElementById("cfgName").value = CONFIG.friendName;
+      document.getElementById("cfgBirthDate").value = CONFIG.birthDate;
+      document.getElementById("cfgLetter1").value = CONFIG.letter1Body;
+      document.getElementById("cfgLetter2").value = CONFIG.letter2Body;
+      document.getElementById("cfgLetter3").value = CONFIG.letter3Body;
+      document.getElementById("cfgBlooperTitle").value = CONFIG.blooperTitle;
+      document.getElementById("cfgBlooperBody").value = CONFIG.blooperBody;
+      customModal.classList.remove("hidden");
+    });
+
+    document.getElementById("closeCustomBtn").addEventListener("click", () => {
+      customModal.classList.add("hidden");
+    });
+
+    function readUploadedMedia(inputEl, cb) {
+      const files = Array.from(inputEl.files || []);
+      if (!files.length) return cb(null);
+      const out = [];
+      let count = 0;
+      files.forEach((f, idx) => {
+        const isVideo = (f.type || "").startsWith("video/");
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          out.push({
+            src: ev.target.result,
+            mediaType: isVideo ? "video" : "image",
+            caption: isVideo ? "Memory Clip 🎬" : (idx === 0 ? "25th December ✨" : "Shravani 🌸")
+          });
+          count++;
+          if (count === files.length) cb(out);
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    function applyCustomFields() {
+      const n = document.getElementById("cfgName").value.trim();
+      const d = document.getElementById("cfgBirthDate").value.trim();
+      if (n) CONFIG.friendName = n;
+      if (d) CONFIG.birthDate = d;
+      CONFIG.letter1Body = document.getElementById("cfgLetter1").value;
+      CONFIG.letter2Body = document.getElementById("cfgLetter2").value;
+      CONFIG.letter3Body = document.getElementById("cfgLetter3").value;
+      const bt = document.getElementById("cfgBlooperTitle").value.trim();
+      if (bt) CONFIG.blooperTitle = bt;
+      CONFIG.blooperBody = document.getElementById("cfgBlooperBody").value;
+    }
+
+    document.getElementById("saveConfigBtn").addEventListener("click", () => {
+      applyCustomFields();
+      readUploadedMedia(document.getElementById("cfgPhotoFiles"), (items) => {
+        if (items && items.length) CONFIG.photos = items;
+        saveConfig();
+        document.getElementById("hudPlayerName").textContent = CONFIG.friendName;
+        customModal.classList.add("hidden");
+      });
+    });
+
+    document.getElementById("resetConfigBtn").addEventListener("click", () => {
+      CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      saveConfig();
+      customModal.classList.add("hidden");
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      applyCustomFields();
+      readUploadedMedia(document.getElementById("cfgPhotoFiles"), (items) => {
+        if (items && items.length) CONFIG.photos = items;
+        saveConfig();
+
+        const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const bakedHtml = rawHtml.replace(
+          /const EMBEDDED_CONFIG = null;/,
+          `const EMBEDDED_CONFIG = ${JSON.stringify(CONFIG)};`
+        );
+
+        const blob = new Blob([bakedHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Happy_Birthday_Shravani.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        customModal.classList.add("hidden");
+      });
+    });
+
+    document.getElementById("quickPhotoUpload").addEventListener("change", (e) => {
+      readUploadedMedia(e.target, (items) => {
+        if (items && items.length) {
+          const onlyDefaults = CONFIG.photos.every((p) => !p.src);
+          CONFIG.photos = onlyDefaults ? items : [...CONFIG.photos, ...items];
+          saveConfig();
+          renderPolaroids();
+        }
+      });
+    });
+
+    /**
+     * ============================================================================
+     *  2D STUDIO ANIME FIGHTING ENGINE
+     * ============================================================================
+     */
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let groundY = H - 120;
+
+    function resizeCanvas() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const bottomPad = W < 1024 ? 148 : 88;
+      groundY = Math.max(240, H - bottomPad);
+
+      if (player) player.y = Math.min(player.y, groundY - player.h);
+      if (boss) boss.y = Math.min(boss.y, groundY - boss.h);
+      if (rewardObj) rewardObj.y = groundY - rewardObj.h;
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    const input = { left: false, right: false };
+
+    window.addEventListener("keydown", (e) => {
+      if (gameScreen.classList.contains("hidden")) return;
+      if (!letterModal.classList.contains("hidden")) return;
+      if (!document.getElementById("retryOverlay").classList.contains("hidden")) return;
+
+      if (e.code === "ArrowLeft" || e.code === "KeyA") input.left = true;
+      if (e.code === "ArrowRight" || e.code === "KeyD") input.right = true;
+      if (e.code === "ArrowUp" || e.code === "KeyW") doJump();
+      if (e.code === "Space" || e.code === "KeyJ") { e.preventDefault(); doSlash(); }
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyK") { e.preventDefault(); doDash(); }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.code === "ArrowLeft" || e.code === "KeyA") input.left = false;
+      if (e.code === "ArrowRight" || e.code === "KeyD") input.right = false;
+    });
+
+    function bindTouchHold(id, prop) {
+      const el = document.getElementById(id);
+      const down = (e) => { e.preventDefault(); sfx.init(); input[prop] = true; };
+      const up = (e) => { e.preventDefault(); input[prop] = false; };
+      el.addEventListener("touchstart", down, { passive: false });
+      el.addEventListener("touchend", up, { passive: false });
+      el.addEventListener("touchcancel", up, { passive: false });
+      el.addEventListener("mousedown", down);
+      el.addEventListener("mouseup", up);
+      el.addEventListener("mouseleave", up);
+    }
+    bindTouchHold("btnLeft", "left");
+    bindTouchHold("btnRight", "right");
+
+    const bindTap = (id, fn) => {
+      const el = document.getElementById(id);
+      el.addEventListener("touchstart", (e) => { e.preventDefault(); sfx.init(); fn(); }, { passive: false });
+      el.addEventListener("mousedown", (e) => { e.preventDefault(); sfx.init(); fn(); });
+    };
+    bindTap("btnJump", doJump);
+    bindTap("btnAttack", doSlash);
+    bindTap("btnDash", doDash);
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!rewardObj || rewardObj.opened) return;
+      const rect = canvas.getBoundingClientRect();
+      const tx = e.clientX - rect.left;
+      const ty = e.clientY - rect.top;
+      if (
+        tx >= rewardObj.x - 45 &&
+        tx <= rewardObj.x + rewardObj.w + 45 &&
+        ty >= rewardObj.y - 45 &&
+        ty <= rewardObj.y + rewardObj.h + 45
+      ) {
+        openReward();
+      }
+    });
+
+    const STAGES = [
+      {
+        num: 1,
+        subtitle: "Frost of Silence",
+        bossName: "Frost Warden",
+        bossHp: 240,
+        bossSpeed: 2.55,
+        attackInterval: 68,
+        introLine: "Stand still and freeze...",
+        midLine: "Fast! Watch the sky!",
+        defeatLine: "The gate opens for you...",
+        skyTop: "#070d24",
+        skyMid: "#13234a",
+        skyBot: "#213a6e",
+        floorTop: "#38bdf8",
+        floorBody: "#101b36",
+        accent: "#7dd3fc",
+        rewardType: "crate"
+      },
+      {
+        num: 2,
+        subtitle: "Weight of Yesterday",
+        bossName: "Clockwork Sentinel",
+        bossHp: 300,
+        bossSpeed: 3.05,
+        attackInterval: 56,
+        introLine: "Keep moving or get crushed!",
+        midLine: "You're breaking through!",
+        defeatLine: "The truth awaits inside...",
+        skyTop: "#140926",
+        skyMid: "#33144d",
+        skyBot: "#5c1d54",
+        floorTop: "#f59e0b",
+        floorBody: "#1f0e2e",
+        accent: "#fbbf24",
+        rewardType: "crate"
+      },
+      {
+        num: 3,
+        subtitle: "Starlit Citadel",
+        bossName: "Royal Gift Knight",
+        bossHp: 300,
+        bossSpeed: 2.85,
+        attackInterval: 62,
+        introLine: "Prove you claim 25th December!",
+        midLine: "ENRAGED! Starlight Sovereign!",
+        defeatLine: "Happy Birthday, Shravani!",
+        skyTop: "#170726",
+        skyMid: "#42104a",
+        skyBot: "#7d1541",
+        floorTop: "#f43f5e",
+        floorBody: "#240a2b",
+        accent: "#fda4af",
+        rewardType: "cake"
+      }
+    ];
+
+    let stageIdx = 0;
+    let modalMode = "stage1";
+    let rafId = null;
+    let tick = 0;
+    let hitStop = 0;
+    let shake = 0;
+
+    let player = null;
+    let boss = null;
+    let rewardObj = null;
+    let cakeCutAnim = false;
+
+    let comboCount = 0;
+    let comboTimer = 0;
+
+    let particles = [];
+    let ambientFlakes = [];
+    let lanterns = [];
+    let slashArcs = [];
+    let afterimages = [];
+    let projectiles = [];
+    let shockwaves = [];
+    let icicles = [];
+    let beams = [];
+    let pickups = [];
+    let floaters = [];
+
+    function initAmbientWorld(idx) {
+      ambientFlakes = [];
+      lanterns = [];
+      const count = idx === 0 ? 55 : idx === 1 ? 38 : 30;
+      for (let i = 0; i < count; i++) {
+        ambientFlakes.push({
+          x: Math.random() * W,
+          y: Math.random() * groundY,
+          r: Math.random() * 2.5 + 1.2,
+          vy: idx === 0 ? Math.random() * 1.3 + 0.6 : -(Math.random() * 0.6 + 0.2),
+          vx: (Math.random() - 0.5) * 0.7,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      if (idx === 2) {
+        for (let i = 0; i < 9; i++) {
+          lanterns.push({
+            x: Math.random() * W,
+            y: Math.random() * (groundY - 80),
+            vy: -(Math.random() * 0.45 + 0.25),
+            sway: Math.random() * Math.PI * 2,
+            scale: Math.random() * 0.4 + 0.75
+          });
+        }
+      }
+    }
+
+    function initStage(idx) {
+      stageIdx = idx;
+      const st = STAGES[idx];
+      resizeCanvas();
+      initAmbientWorld(idx);
+      sfx.startBGM(idx);
+
+      particles = [];
+      slashArcs = [];
+      afterimages = [];
+      projectiles = [];
+      shockwaves = [];
+      icicles = [];
+      beams = [];
+      pickups = [];
+      floaters = [];
+      rewardObj = null;
+      cakeCutAnim = false;
+      comboCount = 0;
+      comboTimer = 0;
+      updateComboUI();
+
+      document.getElementById("actionBanner").classList.add("hidden");
+      document.getElementById("retryOverlay").classList.add("hidden");
+      document.getElementById("hudBossContainer").classList.remove("opacity-30");
+
+      player = {
+        x: Math.max(36, W * 0.14),
+        y: groundY - 76,
+        w: 46,
+        h: 76,
+        vx: 0,
+        vy: 0,
+        speed: 6.5,
+        jumpPower: -15.2,
+        jumpsLeft: 2,
+        grounded: true,
+        facing: 1,
+        hp: 4,
+        maxHp: 4,
+        slashTimer: 0,
+        comboStep: 0,
+        dashTimer: 0,
+        dashCooldown: 0,
+        dashMaxCd: 45,
+        invuln: 0,
+        parryFlash: 0,
+        squashX: 1,
+        squashY: 1,
+        eatingCake: false,
+        celebrateTimer: 0,
+        speech: idx === 0 ? "Let's do this!" : idx === 1 ? "I'm ready." : "Time for cake!",
+        speechTimer: 110
+      };
+
+      boss = {
+        x: Math.min(W - 140, W * 0.72),
+        y: groundY - 124,
+        w: 96,
+        h: 124,
+        vx: 0,
+        vy: 0,
+        grounded: true,
+        hp: st.bossHp,
+        maxHp: st.bossHp,
+        stagger: 0,
+        maxStagger: 100,
+        stunTimer: 0,
+        enraged: false,
+        hitStreak: 0,
+        shieldWarnTimer: 0,
+        shieldTimer: 0,
+        defeated: false,
+        halfSaid: false,
+        hurtFlash: 0,
+        aiTimer: 52,
+        telegraphTimer: 0,
+        pendingMove: null,
+        dashVx: 0,
+        speech: st.introLine,
+        speechTimer: 135
+      };
+
+      updateHUD();
+    }
+
+    function updateHUD() {
+      const st = STAGES[stageIdx];
+      document.getElementById("hudLevelBadge").textContent = `STAGE ${st.num}/3`;
+      document.getElementById("hudLevelSubtitle").textContent = st.subtitle;
+      document.getElementById("hudPlayerName").textContent = CONFIG.friendName;
+
+      const curHp = Math.max(0, Math.ceil(player.hp));
+      document.getElementById("hudPlayerHpText").textContent = `${curHp}/${player.maxHp}`;
+      const heartsRow = document.getElementById("hudHeartsRow");
+      if (heartsRow) {
+        let heartsHtml = "";
+        for (let i = 0; i < player.maxHp; i++) {
+          heartsHtml += i < curHp
+            ? `<span class="drop-shadow">❤️</span>`
+            : `<span class="opacity-25 grayscale">🖤</span>`;
+        }
+        heartsRow.innerHTML = heartsHtml;
+      }
+
+      document.getElementById("hudBossName").textContent = st.bossName;
+      const bPct = Math.max(0, (boss.hp / boss.maxHp) * 100);
+      document.getElementById("hudBossHpBar").style.width = `${bPct}%`;
+      document.getElementById("hudBossHpText").textContent = `${Math.max(0, Math.ceil(boss.hp))}/${boss.maxHp}`;
+
+      const stgPct = Math.min(100, (boss.stagger / boss.maxStagger) * 100);
+      document.getElementById("hudBossStaggerBar").style.width = `${stgPct}%`;
+    }
+
+    function registerCombo() {
+      comboCount++;
+      comboTimer = 115;
+      updateComboUI();
+    }
+
+    function updateComboUI() {
+      const badge = document.getElementById("comboBadge");
+      const text = document.getElementById("comboCountText");
+      if (comboCount >= 2) {
+        text.textContent = `${comboCount} HIT`;
+        badge.classList.remove("hidden", "combo-pop");
+        void badge.offsetWidth;
+        badge.classList.add("combo-pop");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function spawnParticles(x, y, colors, count = 14, spd = 1) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const v = (Math.random() * 4.5 + 1.5) * spd;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v - 2,
+          size: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 28 + Math.random() * 18,
+          maxLife: 46
+        });
+      }
+    }
+
+    function spawnFloater(x, y, text, color = "#fde047") {
+      floaters.push({ x, y, text, color, life: 44 });
+    }
+
+    function doJump() {
+      if (!player || cakeCutAnim || player.hp <= 0) return;
+      if (player.jumpsLeft > 0) {
+        const isDouble = !player.grounded;
+        player.vy = isDouble ? player.jumpPower * 0.92 : player.jumpPower;
+        player.grounded = false;
+        player.jumpsLeft--;
+        player.squashX = 0.82;
+        player.squashY = 1.2;
+        sfx.jump(isDouble);
+        spawnParticles(
+          player.x + player.w / 2,
+          player.y + player.h,
+          isDouble ? ["#fde047", "#f472b6", "#38bdf8"] : ["#ffffff", "#fbcfe8"],
+          isDouble ? 12 : 7,
+          0.8
+        );
+      }
+    }
+
+    function doDash() {
+      if (!player || cakeCutAnim || player.hp <= 0) return;
+      if (player.dashCooldown > 0 || player.dashTimer > 0) return;
+
+      player.dashTimer = 11;
+      player.dashCooldown = player.dashMaxCd;
+      player.invuln = 18;
+      sfx.dash();
+
+      if (boss && !boss.defeated && boss.shieldTimer <= 0) {
+        const dashEndX = player.x + player.facing * 150;
+        const minX = Math.min(player.x, dashEndX);
+        const maxX = Math.max(player.x + player.w, dashEndX + player.w);
+        if (maxX > boss.x && minX < boss.x + boss.w && Math.abs((player.y + player.h / 2) - (boss.y + boss.h / 2)) < 95) {
+          registerCombo();
+          hurtBoss(22, boss.x + boss.w / 2, boss.y + boss.h * 0.45);
+        }
+      }
+    }
+
+    function doSlash() {
+      if (!player || cakeCutAnim || player.hp <= 0) return;
+      if (player.slashTimer > 4) return;
+
+      player.slashTimer = 13;
+      const step = player.comboStep;
+      player.comboStep = (player.comboStep + 1) % 3;
+      sfx.slash(step);
+
+      if (rewardObj && !rewardObj.opened) {
+        const dist = Math.abs((player.x + player.w / 2) - (rewardObj.x + rewardObj.w / 2));
+        if (dist < 118) {
+          openReward();
+          return;
+        }
+      }
+
+      const reach = step === 2 ? 84 : 72;
+      const hitX = player.facing === 1 ? player.x + player.w * 0.52 : player.x + player.w * 0.48 - reach;
+
+      slashArcs.push({
+        x: player.x + player.w / 2 + player.facing * 20,
+        y: player.y + player.h * 0.48,
+        facing: player.facing,
+        step,
+        life: 11,
+        maxLife: 11
+      });
+
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        if (!p.reflected && p.x + p.r > hitX - 10 && p.x - p.r < hitX + reach + 10 && Math.abs(p.y - (player.y + player.h * 0.5)) < 65) {
+          p.reflected = true;
+          p.vx = player.facing * Math.abs(p.vx) * 1.7;
+          p.vy = 0;
+          p.dmg = 48;
+          p.color = "#fde047";
+          player.parryFlash = 14;
+          hitStop = 3;
+          shake = 6;
+          sfx.parry();
+          registerCombo();
+          spawnParticles(p.x, p.y, ["#fde047", "#ffffff", "#38bdf8"], 16, 1.4);
+          spawnFloater(p.x, p.y - 16, "PARRY! ⚡", "#fde047");
+        }
+      }
+
+      if (boss && !boss.defeated) {
+        if (
+          hitX < boss.x + boss.w &&
+          hitX + reach > boss.x &&
+          player.y - 12 < boss.y + boss.h &&
+          player.y + player.h + 8 > boss.y
+        ) {
+          if (boss.shieldTimer > 0) {
+            const behindBoss = (player.x + player.w / 2 > boss.x + boss.w / 2 && boss.facing === -1) ||
+                               (player.x + player.w / 2 < boss.x + boss.w / 2 && boss.facing === 1);
+            if (!behindBoss) {
+              boss.shieldTimer = 0;
+              sfx.playerHurt();
+              shake = 10;
+              hitStop = 4;
+              const knockDir = Math.sign((player.x + player.w / 2) - (boss.x + boss.w / 2)) || -1;
+              player.vx = knockDir * 14;
+              player.x = Math.max(16, Math.min(W - player.w - 16, player.x + knockDir * 48));
+              spawnParticles(boss.x + boss.w / 2, boss.y + boss.h * 0.45, ["#f43f5e", "#fde047"], 20, 1.5);
+              spawnFloater(boss.x + boss.w / 2, boss.y - 14, "COUNTERED! 🛡️", "#fb7185");
+              boss.speech = "Too predictable!";
+              boss.speechTimer = 75;
+              hurtPlayer(1);
+              return;
+            }
+          }
+
+          registerCombo();
+          const baseDmg = step === 2 ? 26 : step === 1 ? 20 : 16;
+          const bonus = Math.min(8, Math.floor(comboCount / 3) * 2);
+          hurtBoss(baseDmg + bonus, boss.x + boss.w / 2, boss.y + boss.h * 0.45, step === 2);
+        }
+      }
+    }
+
+    function triggerBossReposition() {
+      if (!boss || boss.defeated) return;
+      const st = STAGES[stageIdx];
+      spawnParticles(boss.x + boss.w / 2, boss.y + boss.h / 2, [st.accent, "#ffffff"], 20, 1.4);
+
+      const moveRoll = Math.random();
+      if (moveRoll < 0.45) {
+        const playerCenter = player.x + player.w / 2;
+        const targetX = playerCenter < W * 0.5
+          ? Math.min(W - boss.w - 30, W * 0.76)
+          : Math.max(30, W * 0.14);
+        boss.x = targetX;
+        boss.vy = -7;
+        boss.grounded = false;
+        spawnParticles(boss.x + boss.w / 2, boss.y + boss.h / 2, [st.accent, "#fde047"], 22, 1.5);
+        spawnFloater(boss.x + boss.w / 2, boss.y - 10, "REPOSITION!", st.accent);
+      } else if (moveRoll < 0.78) {
+        boss.shieldWarnTimer = 28;
+        boss.speech = "Guard Counter!";
+        boss.speechTimer = 85;
+        spawnFloater(boss.x + boss.w / 2, boss.y - 18, "⚠️ SHIELD INCOMING", "#fb7185");
+      } else {
+        const dir = Math.sign((player.x + player.w / 2) - (boss.x + boss.w / 2)) || -1;
+        boss.dashVx = dir * (14.5 + stageIdx * 1.5);
+        spawnFloater(boss.x + boss.w / 2, boss.y - 12, "CHARGE! ⚡", "#fde047");
+      }
+    }
+
+    function hurtBoss(amount, hx, hy, isFinisher = false) {
+      if (!boss || boss.defeated) return;
+      const actualDmg = boss.stunTimer > 0 ? Math.round(amount * 1.35) : amount;
+      boss.hp = Math.max(0, boss.hp - actualDmg);
+      boss.hurtFlash = 8;
+
+      if (boss.stunTimer <= 0) {
+        boss.stagger += isFinisher ? 22 : 12;
+        boss.hitStreak++;
+        if (boss.stagger >= boss.maxStagger) {
+          boss.stagger = 0;
+          boss.hitStreak = 0;
+          boss.stunTimer = 85;
+          boss.telegraphTimer = 0;
+          boss.shieldWarnTimer = 0;
+          boss.shieldTimer = 0;
+          boss.pendingMove = null;
+          boss.speech = "Staggered!!";
+          boss.speechTimer = 90;
+          spawnFloater(hx, hy - 36, "STAGGER BREAK! 💥", "#38bdf8");
+        } else if (boss.hitStreak >= 3 + (stageIdx === 0 ? 1 : 0)) {
+          boss.hitStreak = 0;
+          triggerBossReposition();
+        }
+      }
+
+      hitStop = isFinisher ? 3 : 2;
+      shake = isFinisher ? 9 : 6;
+      sfx.hit();
+      spawnParticles(hx, hy, isFinisher ? ["#fde047", "#f43f5e", "#38bdf8", "#ffffff"] : ["#fde047", "#fb7185", "#ffffff"], isFinisher ? 22 : 14, 1.35);
+      spawnFloater(hx, hy - 18, isFinisher ? `-${actualDmg} CRIT!` : `-${actualDmg}`, isFinisher ? "#fb7185" : "#fde047");
+      updateHUD();
+
+      if (!boss.halfSaid && boss.hp > 0 && boss.hp <= boss.maxHp * 0.5) {
+        boss.halfSaid = true;
+        boss.enraged = true;
+        boss.speech = STAGES[stageIdx].midLine;
+        boss.speechTimer = 125;
+        shake = 12;
+        spawnParticles(boss.x + boss.w / 2, boss.y + boss.h / 2, ["#f43f5e", "#fde047", "#ffffff"], 32, 1.8);
+        if (stageIdx === 2) {
+          spawnFloater(boss.x + boss.w / 2, boss.y - 26, "⚡ STARLIGHT ENRAGE ⚡", "#f43f5e");
+        }
+      }
+
+      if (boss.hp <= 0) {
+        onBossDefeated();
+      }
+    }
+
+    function hurtPlayer(hearts = 1) {
+      if (!player || player.invuln > 0 || boss.defeated || player.hp <= 0) return;
+      player.hp = Math.max(0, player.hp - hearts);
+      player.invuln = 46;
+      comboCount = 0;
+      updateComboUI();
+      shake = 10;
+      sfx.playerHurt();
+      spawnParticles(player.x + player.w / 2, player.y + player.h / 2, ["#fb7185", "#ffffff"], 16, 1.15);
+      spawnFloater(player.x + player.w / 2, player.y - 12, `-${hearts} ❤️`, "#fb7185");
+      updateHUD();
+
+      if (player.hp <= 0) {
+        document.getElementById("retryOverlay").classList.remove("hidden");
+      }
+    }
+
+    function onBossDefeated() {
+      boss.defeated = true;
+      shake = 16;
+      hitStop = 5;
+      sfx.unlock();
+      projectiles = [];
+      shockwaves = [];
+      icicles = [];
+      beams = [];
+      document.getElementById("hudBossContainer").classList.add("opacity-30");
+
+      const st = STAGES[stageIdx];
+      spawnParticles(
+        boss.x + boss.w / 2,
+        boss.y + boss.h / 2,
+        ["#fde047", "#f43f5e", "#38bdf8", "#a855f7", "#ffffff"],
+        65,
+        1.9
+      );
+      spawnFloater(boss.x + boss.w / 2, boss.y, st.defeatLine, "#6ee7b7");
+
+      const centerX = Math.min(Math.max(W * 0.5 - 38, 110), W - 140);
+
+      if (st.rewardType === "crate") {
+        rewardObj = {
+          type: "crate",
+          x: centerX,
+          y: groundY - 68,
+          w: 68,
+          h: 68,
+          opened: false
+        };
+        const banner = document.getElementById("actionBanner");
+        banner.textContent = "🎁 Crate dropped! Walk up & tap SLASH (or tap the crate)!";
+        banner.classList.remove("hidden");
+      } else {
+        rewardObj = {
+          type: "cake",
+          x: centerX,
+          y: groundY - 82,
+          w: 92,
+          h: 82,
+          opened: false,
+          cut: false
+        };
+        const banner = document.getElementById("actionBanner");
+        banner.textContent = "🎂 Birthday Cake appeared! Walk up & tap SLASH to cut it!";
+        banner.classList.remove("hidden");
+      }
+    }
+
+    function openReward() {
+      if (!rewardObj || rewardObj.opened) return;
+
+      if (rewardObj.type === "crate") {
+        rewardObj.opened = true;
+        document.getElementById("actionBanner").classList.add("hidden");
+        sfx.unlock();
+        spawnParticles(rewardObj.x + rewardObj.w / 2, rewardObj.y + 30, ["#fde047", "#fb923c", "#ffffff"], 38, 1.5);
+        setTimeout(() => showLetterScreen(stageIdx === 0 ? "stage1" : "stage2"), 480);
+      } else if (rewardObj.type === "cake" && !cakeCutAnim) {
+        cakeCutAnim = true;
+        rewardObj.cut = true;
+        document.getElementById("actionBanner").classList.add("hidden");
+        sfx.birthdayTune();
+
+        [0.25, 0.5, 0.75].forEach((pos, idx) => {
+          setTimeout(() => {
+            spawnParticles(
+              W * pos,
+              groundY * 0.32,
+              ["#fb7185", "#fde047", "#38bdf8", "#34d399", "#c084fc", "#ffffff"],
+              55,
+              2.2
+            );
+          }, idx * 320);
+        });
+
+        spawnFloater(rewardObj.x + rewardObj.w / 2, rewardObj.y - 26, "🎂 HAPPY BIRTHDAY SHRAVANI! 🎉", "#fde047");
+
+        player.x = Math.max(24, rewardObj.x - player.w - 10);
+        player.facing = 1;
+        player.eatingCake = true;
+        player.celebrateTimer = 135;
+        player.speech = "Best birthday ever! 🎂";
+        player.speechTimer = 135;
+
+        setTimeout(() => {
+          spawnFloater(player.x + player.w / 2, player.y - 18, "😋🎂✨", "#fda4af");
+          spawnParticles(player.x + player.w / 2, player.y, ["#fb7185", "#fde047"], 28, 1.2);
+        }, 750);
+
+        setTimeout(() => {
+          rewardObj.opened = true;
+          cakeCutAnim = false;
+          showLetterScreen("stage3");
+        }, 2450);
+      }
+    }
+
+    /**
+     * ============================================================================
+     *  MODAL, POLAROID PHOTO/VIDEO GALLERY & POST-CREDITS BLOOPER LETTER
+     * ============================================================================
+     */
+    const letterModal = document.getElementById("letterModal");
+    const nextStageBtn = document.getElementById("nextStageBtn");
+    const finaleGallerySection = document.getElementById("finaleGallerySection");
+
+    function pauseAllGalleryVideos() {
+      document.querySelectorAll("#polaroidGrid video").forEach((v) => {
+        try { v.pause(); } catch (e) {}
+      });
+    }
+
+    function showLetterScreen(mode) {
+      modalMode = mode;
+      const modalEmoji = document.getElementById("modalEmoji");
+      const modalTag = document.getElementById("modalTag");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBadgePill = document.getElementById("modalBadgePill");
+      const letterContent = document.getElementById("letterContent");
+      const letterSignature = document.getElementById("letterSignature");
+
+      letterSignature.textContent = `— ${CONFIG.senderName}`;
+      finaleGallerySection.classList.add("hidden");
+      pauseAllGalleryVideos();
+
+      if (mode === "stage1") {
+        modalEmoji.textContent = "🎁";
+        modalTag.textContent = "Stage 1 Crate Unlocked";
+        modalTitle.textContent = CONFIG.letter1Title;
+        modalBadgePill.textContent = "25 / 12";
+        letterContent.textContent = CONFIG.letter1Body;
+        nextStageBtn.textContent = "STAGE 2: WEIGHT OF YESTERDAY →";
+      } else if (mode === "stage2") {
+        modalEmoji.textContent = "✉️";
+        modalTag.textContent = "Stage 2 Crate Unlocked";
+        modalTitle.textContent = CONFIG.letter2Title;
+        modalBadgePill.textContent = "25 / 12";
+        letterContent.textContent = CONFIG.letter2Body;
+        nextStageBtn.textContent = "FINAL STAGE: STARLIT CITADEL →";
+      } else if (mode === "stage3") {
+        modalEmoji.textContent = "🎂";
+        modalTag.textContent = "25th December Finale";
+        modalTitle.textContent = CONFIG.letter3Title;
+        modalBadgePill.textContent = "25 / 12";
+        letterContent.textContent = CONFIG.letter3Body;
+        nextStageBtn.textContent = "🎬 SECRET BLOOPER / ONE LAST NOTE →";
+        if (CONFIG.photos && CONFIG.photos.length > 0) {
+          finaleGallerySection.classList.remove("hidden");
+          renderPolaroids();
+        } else {
+          finaleGallerySection.classList.add("hidden");
+        }
+      } else if (mode === "blooper") {
+        modalEmoji.textContent = "🎬";
+        modalTag.textContent = "Bonus Post-Credits Letter";
+        modalTitle.textContent = CONFIG.blooperTitle;
+        modalBadgePill.textContent = "POST-CREDITS";
+        letterContent.textContent = CONFIG.blooperBody;
+        nextStageBtn.textContent = "↺ PLAY AGAIN FROM STAGE 1";
+      }
+
+      document.getElementById("modalBody").scrollTop = 0;
+      letterModal.classList.remove("hidden");
+    }
+
+    function renderPolaroids() {
+      const grid = document.getElementById("polaroidGrid");
+      grid.innerHTML = "";
+      const tilts = ["-1.5deg", "1.2deg", "-1deg", "1.5deg"];
+
+      CONFIG.photos.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "polaroid-card flex flex-col items-center";
+        card.style.transform = `rotate(${tilts[i % tilts.length]})`;
+
+        const isVideo = item.src && (item.mediaType === "video" || item.src.startsWith("data:video/"));
+
+        if (isVideo) {
+          const vid = document.createElement("video");
+          vid.src = item.src;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.setAttribute("playsinline", "");
+          vid.preload = "metadata";
+          vid.className = "w-full h-44 sm:h-48 object-cover rounded bg-black";
+          vid.addEventListener("play", () => {
+            document.querySelectorAll("#polaroidGrid video").forEach((other) => {
+              if (other !== vid) other.pause();
+            });
+          });
+          card.appendChild(vid);
+        } else if (item.src) {
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.caption || "Shravani";
+          img.className = "w-full h-44 sm:h-48 object-cover rounded bg-stone-100";
+          card.appendChild(img);
+        } else {
+          const box = document.createElement("div");
+          box.className = "w-full h-40 rounded flex flex-col items-center justify-center text-center p-2";
+          box.style.background = item.bg || "#fde2e4";
+          box.innerHTML = `
+            <div class="text-3xl mb-1.5">${item.emoji || "✨"}</div>
+            <div class="text-[11px] font-bold text-stone-700 leading-tight">${item.note || ""}</div>
+          `;
+          card.appendChild(box);
+        }
+
+        const cap = document.createElement("div");
+        cap.className = "hand-font text-lg text-stone-800 mt-1.5 text-center leading-none";
+        cap.textContent = item.caption || "Shravani ✨";
+        card.appendChild(cap);
+
+        grid.appendChild(card);
+      });
+    }
+
+    nextStageBtn.addEventListener("click", () => {
+      pauseAllGalleryVideos();
+      if (modalMode === "stage1") {
+        letterModal.classList.add("hidden");
+        initStage(1);
+      } else if (modalMode === "stage2") {
+        letterModal.classList.add("hidden");
+        initStage(2);
+      } else if (modalMode === "stage3") {
+        letterModal.classList.add("hidden");
+        sfx.unlock();
+        startCinematicBlooper();
+      } else {
+        letterModal.classList.add("hidden");
+        initStage(0);
+      }
+    });
+
+    /**
+     * ============================================================================
+     *  CINEMATIC POST-CREDITS ENGINE (Slow Line Reveal + Background Slideshow)
+     * ============================================================================
+     */
+    const cinematicOverlay = document.getElementById("cinematicOverlay");
+    const cineSlideshowLayer = document.getElementById("cineSlideshowLayer");
+    const cineLinesContainer = document.getElementById("cineLinesContainer");
+    const cineScrollContainer = document.getElementById("cineScrollContainer");
+    const cineTitle = document.getElementById("cineTitle");
+    const cineSignature = document.getElementById("cineSignature");
+    const cineEndActions = document.getElementById("cineEndActions");
+
+    let cineTimers = [];
+    let cineSlideInterval = null;
+    let cineAllRevealed = false;
+
+    function clearCinematicTimers() {
+      cineTimers.forEach((t) => clearTimeout(t));
+      cineTimers = [];
+      if (cineSlideInterval) {
+        clearInterval(cineSlideInterval);
+        cineSlideInterval = null;
+      }
+      cineSlideshowLayer.querySelectorAll("video").forEach((v) => {
+        try { v.pause(); } catch (e) {}
+      });
+    }
+
+    function setupCinematicSlideshow() {
+      cineSlideshowLayer.innerHTML = "";
+      const mediaList = (CONFIG.photos || []).filter((item) => item && item.src);
+
+      if (mediaList.length === 0) {
+        // Subtle ambient starlight glow if no photos were uploaded
+        for (let i = 0; i < 28; i++) {
+          const dot = document.createElement("div");
+          dot.className = "absolute rounded-full bg-amber-200/40 animate-pulse";
+          const sz = Math.random() * 3 + 1.5;
+          dot.style.width = `${sz}px`;
+          dot.style.height = `${sz}px`;
+          dot.style.left = `${Math.random() * 100}%`;
+          dot.style.top = `${Math.random() * 100}%`;
+          dot.style.animationDuration = `${(Math.random() * 2.5 + 2).toFixed(1)}s`;
+          cineSlideshowLayer.appendChild(dot);
+        }
+        return;
+      }
+
+      const slides = mediaList.map((item, idx) => {
+        const slide = document.createElement("div");
+        slide.className = "absolute inset-0 transition-opacity duration-[2200ms] ease-in-out flex items-center justify-center";
+        slide.style.opacity = idx === 0 ? "0.42" : "0";
+
+        const isVideo = item.mediaType === "video" || item.src.startsWith("data:video/");
+        if (isVideo) {
+          const vid = document.createElement("video");
+          vid.src = item.src;
+          vid.muted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          vid.setAttribute("playsinline", "");
+          vid.className = "w-full h-full object-cover ken-burns-bg";
+          if (idx === 0) {
+            vid.play().catch(() => {});
+          }
+          slide.appendChild(vid);
+        } else {
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.caption || "Shravani";
+          img.className = "w-full h-full object-cover ken-burns-bg";
+          slide.appendChild(img);
+        }
+
+        cineSlideshowLayer.appendChild(slide);
+        return slide;
+      });
+
+      if (slides.length > 1) {
+        let curSlide = 0;
+        cineSlideInterval = setInterval(() => {
+          const prevVid = slides[curSlide].querySelector("video");
+          if (prevVid) prevVid.pause();
+          slides[curSlide].style.opacity = "0";
+
+          curSlide = (curSlide + 1) % slides.length;
+          slides[curSlide].style.opacity = "0.42";
+          const nextVid = slides[curSlide].querySelector("video");
+          if (nextVid) {
+            nextVid.currentTime = 0;
+            nextVid.play().catch(() => {});
+          }
+        }, 4800);
+      }
+    }
+
+    function revealAllCinematicLinesNow() {
+      if (cineAllRevealed) return;
+      cineAllRevealed = true;
+      cineTimers.forEach((t) => clearTimeout(t));
+      cineTimers = [];
+
+      cineTitle.classList.remove("opacity-0");
+      cineTitle.classList.add("cine-paragraph-enter");
+
+      cineLinesContainer.querySelectorAll("p").forEach((p) => {
+        p.classList.remove("opacity-0");
+        p.classList.add("cine-paragraph-enter");
+      });
+
+      cineSignature.classList.remove("opacity-0");
+      cineSignature.classList.add("cine-paragraph-enter");
+      cineEndActions.classList.remove("opacity-0");
+    }
+
+    function startCinematicBlooper() {
+      clearCinematicTimers();
+      cineAllRevealed = false;
+      sfx.startBGM(2);
+
+      cineTitle.textContent = CONFIG.blooperTitle || "🎬 Post-Credits Scene — One Last Note";
+      cineTitle.className = "title-font text-lg sm:text-2xl font-extrabold text-amber-300 tracking-wider drop-shadow-[0_2px_14px_rgba(251,191,36,0.35)] opacity-0";
+
+      cineSignature.textContent = `— ${CONFIG.senderName}`;
+      cineSignature.className = "hand-font text-3xl sm:text-4xl text-rose-300 font-bold pt-4 opacity-0";
+      cineEndActions.className = "pt-6 opacity-0 transition-opacity duration-1000 flex flex-col sm:flex-row items-center justify-center gap-3";
+
+      cineLinesContainer.innerHTML = "";
+      cineScrollContainer.scrollTop = 0;
+
+      setupCinematicSlideshow();
+
+      const paragraphs = (CONFIG.blooperBody || "")
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const pEls = paragraphs.map((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        p.className = "opacity-0 px-2";
+        cineLinesContainer.appendChild(p);
+        return p;
+      });
+
+      cinematicOverlay.classList.remove("hidden");
+      cinematicOverlay.classList.add("cinematic-overlay-enter");
+
+      // Step 1: Fade in Title after black screen settles
+      cineTimers.push(setTimeout(() => {
+        cineTitle.classList.remove("opacity-0");
+        cineTitle.classList.add("cine-paragraph-enter");
+      }, 900));
+
+      // Step 2: Slowly reveal each paragraph one by one like movie credits
+      let delay = 2300;
+      pEls.forEach((p, idx) => {
+        cineTimers.push(setTimeout(() => {
+          p.classList.remove("opacity-0");
+          p.classList.add("cine-paragraph-enter");
+          sfx.tone(523.25 + (idx % 4) * 65, "sine", 0.35, 0.025);
+          p.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, delay));
+        // Pace based on paragraph length so she has comfortable time to read each block
+        delay += Math.min(4600, Math.max(2800, p.textContent.length * 16));
+      });
+
+      // Step 3: Reveal signature & Replay Quest button
+      cineTimers.push(setTimeout(() => {
+        cineAllRevealed = true;
+        cineSignature.classList.remove("opacity-0");
+        cineSignature.classList.add("cine-paragraph-enter");
+        cineEndActions.classList.remove("opacity-0");
+        cineEndActions.scrollIntoView({ behavior: "smooth", block: "end" });
+      }, delay + 500));
+    }
+
+    function exitCinematicToStage1() {
+      clearCinematicTimers();
+      cinematicOverlay.classList.add("hidden");
+      initStage(0);
+    }
+
+    document.getElementById("cineSkipBtn").addEventListener("click", revealAllCinematicLinesNow);
+    document.getElementById("cineCloseBtn").addEventListener("click", exitCinematicToStage1);
+    document.getElementById("cineReplayGameBtn").addEventListener("click", exitCinematicToStage1);
+
+    document.getElementById("replayLevelBtn").addEventListener("click", () => {
+      pauseAllGalleryVideos();
+      letterModal.classList.add("hidden");
+      initStage(stageIdx);
+    });
+
+    document.getElementById("retryStageBtn").addEventListener("click", () => {
+      initStage(stageIdx);
+    });
+
+    /**
+     * ============================================================================
+     *  GAME LOOP & MULTI-LAYER PARALLAX RENDERING
+     * ============================================================================
+     */
+    function startGame() {
+      initStage(0);
+      if (rafId) cancelAnimationFrame(rafId);
+      loop();
+    }
+
+    function update() {
+      if (hitStop > 0) {
+        hitStop--;
+        return;
+      }
+      tick++;
+      if (shake > 0) shake--;
+
+      if (comboTimer > 0) {
+        comboTimer--;
+        if (comboTimer === 0) {
+          comboCount = 0;
+          updateComboUI();
+        }
+      }
+
+      const dashFill = document.getElementById("dashCooldownFill");
+      if (dashFill && player) {
+        const ratio = Math.max(0, player.dashCooldown / player.dashMaxCd);
+        dashFill.style.transform = `scaleY(${ratio.toFixed(2)})`;
+      }
+
+      ambientFlakes.forEach((f) => {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(tick * 0.03 + f.phase) * 0.3;
+        if (f.y > groundY) { f.y = 0; f.x = Math.random() * W; }
+        if (f.y < 0) { f.y = groundY; f.x = Math.random() * W; }
+        if (f.x < 0) f.x = W;
+        if (f.x > W) f.x = 0;
+      });
+
+      lanterns.forEach((ln) => {
+        ln.y += ln.vy;
+        ln.x += Math.sin(tick * 0.02 + ln.sway) * 0.4;
+        if (ln.y < -30) { ln.y = groundY - 20; ln.x = Math.random() * W; }
+      });
+
+      if (player && player.hp > 0) {
+        if (player.slashTimer > 0) player.slashTimer--;
+        if (player.dashCooldown > 0) player.dashCooldown--;
+        if (player.invuln > 0) player.invuln--;
+        if (player.parryFlash > 0) player.parryFlash--;
+        if (player.speechTimer > 0) player.speechTimer--;
+        player.squashX += (1 - player.squashX) * 0.22;
+        player.squashY += (1 - player.squashY) * 0.22;
+
+        if (cakeCutAnim && player.celebrateTimer > 0) {
+          player.celebrateTimer--;
+          if (player.grounded && player.celebrateTimer % 26 === 0) {
+            player.vy = -8.5;
+            player.grounded = false;
+          }
+        } else if (!cakeCutAnim) {
+          if (player.dashTimer > 0) {
+            player.dashTimer--;
+            player.vx = player.facing * 16;
+            player.vy = 0;
+            if (tick % 2 === 0) {
+              afterimages.push({ x: player.x, y: player.y, facing: player.facing, life: 10 });
+            }
+          } else {
+            player.vx = 0;
+            if (input.left) { player.vx = -player.speed; player.facing = -1; }
+            if (input.right) { player.vx = player.speed; player.facing = 1; }
+            player.vy += 0.76;
+          }
+          player.x += player.vx;
+          player.y += player.vy;
+        } else {
+          player.vy += 0.76;
+          player.y += player.vy;
+        }
+
+        if (player.y >= groundY - player.h) {
+          if (!player.grounded && player.vy > 4) {
+            player.squashX = 1.22;
+            player.squashY = 0.8;
+            spawnParticles(player.x + player.w / 2, groundY, ["#ffffff", "#fbcfe8"], 6, 0.6);
+          }
+          player.y = groundY - player.h;
+          player.vy = 0;
+          player.grounded = true;
+          player.jumpsLeft = 2;
+        }
+        player.x = Math.max(14, Math.min(W - player.w - 14, player.x));
+      }
+
+      if (boss && !boss.defeated && player.hp > 0) {
+        const st = STAGES[stageIdx];
+        boss.facing = player.x < boss.x ? -1 : 1;
+        if (boss.hurtFlash > 0) boss.hurtFlash--;
+        if (boss.speechTimer > 0) boss.speechTimer--;
+
+        if (boss.shieldWarnTimer > 0) {
+          boss.shieldWarnTimer--;
+          if (boss.shieldWarnTimer === 0) {
+            boss.shieldTimer = 72;
+            sfx.parry();
+          }
+        }
+        if (boss.shieldTimer > 0) boss.shieldTimer--;
+
+        if (boss.stunTimer > 0) {
+          boss.stunTimer--;
+          boss.vx = 0;
+        } else if (Math.abs(boss.dashVx) > 0.4) {
+          boss.x += boss.dashVx;
+          boss.dashVx *= 0.91;
+          if (tick % 2 === 0) {
+            spawnParticles(boss.x + boss.w / 2, boss.y + boss.h - 8, [st.accent], 3, 0.5);
+          }
+        } else {
+          const diff = (player.x + player.w / 2) - (boss.x + boss.w / 2);
+          const speedMult = boss.enraged ? 1.22 : 1;
+          if (Math.abs(diff) > 110) {
+            boss.vx = Math.sign(diff) * st.bossSpeed * speedMult;
+          } else {
+            boss.vx = 0;
+          }
+          boss.x += boss.vx;
+
+          if (boss.telegraphTimer > 0) {
+            boss.telegraphTimer--;
+            if (boss.telegraphTimer === 0 && boss.pendingMove) {
+              executeBossMove(boss.pendingMove);
+              boss.pendingMove = null;
+            }
+          } else {
+            boss.aiTimer--;
+            if (boss.aiTimer <= 0) {
+              boss.aiTimer = boss.enraged ? Math.max(46, st.attackInterval - 10) : st.attackInterval;
+              let moves = ["orb", "slam", "charge"];
+              if (stageIdx === 0) moves = ["icicle", "slam", "orb", "charge"];
+              if (stageIdx === 1) moves = ["pendulum", "slam", "charge", "orb"];
+              if (stageIdx === 2) moves = boss.enraged ? ["beam", "volley", "slam"] : ["volley", "slam", "charge"];
+              boss.pendingMove = moves[Math.floor(Math.random() * moves.length)];
+              boss.telegraphTimer = stageIdx === 2 ? 30 : 24;
+            }
+          }
+        }
+
+        if (!boss.grounded) {
+          boss.vy += 0.72;
+          boss.y += boss.vy;
+          if (boss.y >= groundY - boss.h) {
+            boss.y = groundY - boss.h;
+            boss.vy = 0;
+            boss.grounded = true;
+            sfx.hit();
+            shake = 8;
+            spawnParticles(boss.x + boss.w / 2, groundY, [st.accent, "#ffffff"], 16, 1.3);
+            shockwaves.push(
+              { x: boss.x + 12, y: groundY, vx: -6.2, life: 75 },
+              { x: boss.x + boss.w - 12, y: groundY, vx: 6.2, life: 75 }
+            );
+          }
+        }
+
+        boss.x = Math.max(20, Math.min(W - boss.w - 20, boss.x));
+
+        if (
+          boss.stunTimer <= 0 &&
+          player.dashTimer <= 0 &&
+          player.x + player.w - 12 > boss.x + 12 &&
+          player.x + 12 < boss.x + boss.w - 12 &&
+          player.y + player.h - 10 > boss.y + 12 &&
+          player.y + 10 < boss.y + boss.h
+        ) {
+          hurtPlayer(1);
+        }
+      }
+
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        p.x += p.vx;
+        p.y += p.vy || 0;
+        if (p.pendulum) {
+          p.phase = (p.phase || 0) + 0.12;
+          p.y = p.baseY + Math.sin(p.phase) * 24;
+        }
+        if (p.x < -50 || p.x > W + 50) {
+          projectiles.splice(i, 1);
+          continue;
+        }
+
+        if (p.reflected && boss && !boss.defeated) {
+          if (p.x + p.r > boss.x && p.x - p.r < boss.x + boss.w && p.y + p.r > boss.y && p.y - p.r < boss.y + boss.h) {
+            hurtBoss(p.dmg, p.x, p.y, true);
+            projectiles.splice(i, 1);
+            continue;
+          }
+        } else if (
+          !p.reflected &&
+          player.hp > 0 &&
+          p.x - p.r < player.x + player.w - 8 &&
+          p.x + p.r > player.x + 8 &&
+          p.y - p.r < player.y + player.h - 8 &&
+          p.y + p.r > player.y + 8
+        ) {
+          hurtPlayer(1);
+          projectiles.splice(i, 1);
+        }
+      }
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.x += sw.vx;
+        sw.life--;
+        if (sw.life <= 0 || sw.x < -40 || sw.x > W + 40) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        if (
+          player.hp > 0 &&
+          Math.abs((player.x + player.w / 2) - sw.x) < 20 &&
+          player.y + player.h > sw.y - 14
+        ) {
+          hurtPlayer(1);
+          shockwaves.splice(i, 1);
+        }
+      }
+
+      for (let i = icicles.length - 1; i >= 0; i--) {
+        const ic = icicles[i];
+        if (ic.warnTimer > 0) {
+          ic.warnTimer--;
+        } else {
+          ic.vy += 0.95;
+          ic.y += ic.vy;
+          if (
+            player.hp > 0 &&
+            Math.abs((player.x + player.w / 2) - ic.x) < 24 &&
+            ic.y + 28 > player.y + 8 &&
+            ic.y - 28 < player.y + player.h
+          ) {
+            hurtPlayer(1);
+            spawnParticles(ic.x, ic.y, ["#7dd3fc", "#ffffff"], 14, 1.2);
+            icicles.splice(i, 1);
+            continue;
+          }
+          if (ic.y >= groundY) {
+            sfx.hit();
+            spawnParticles(ic.x, groundY - 6, ["#7dd3fc", "#bae6fd", "#ffffff"], 14, 1.1);
+            icicles.splice(i, 1);
+          }
+        }
+      }
+
+      for (let i = beams.length - 1; i >= 0; i--) {
+        const bm = beams[i];
+        if (bm.warnTimer > 0) {
+          bm.warnTimer--;
+          if (bm.warnTimer === 0) {
+            sfx.hit();
+            shake = 10;
+          }
+        } else {
+          bm.activeTimer--;
+          bm.y += bm.sweepVy;
+          if (
+            player.hp > 0 &&
+            Math.abs((player.y + player.h * 0.5) - bm.y) < 24
+          ) {
+            hurtPlayer(1);
+          }
+          if (bm.activeTimer <= 0) {
+            beams.splice(i, 1);
+          }
+        }
+      }
+
+      if (!boss.defeated && player.hp < player.maxHp && pickups.length === 0 && tick % 260 === 0) {
+        pickups.push({ x: Math.random() * (W - 120) + 60, y: groundY - 46, phase: 0 });
+      }
+      for (let i = pickups.length - 1; i >= 0; i--) {
+        const pk = pickups[i];
+        pk.phase += 0.08;
+        if (Math.abs((player.x + player.w / 2) - pk.x) < 40 && Math.abs((player.y + player.h / 2) - pk.y) < 55) {
+          player.hp = Math.min(player.maxHp, player.hp + 1);
+          sfx.heal();
+          spawnFloater(pk.x, pk.y - 15, "+1 ❤️", "#6ee7b7");
+          spawnParticles(pk.x, pk.y, ["#6ee7b7", "#fde047"], 12, 1);
+          updateHUD();
+          pickups.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.2;
+        pt.life--;
+        if (pt.life <= 0) particles.splice(i, 1);
+      }
+      for (let i = slashArcs.length - 1; i >= 0; i--) {
+        slashArcs[i].life--;
+        if (slashArcs[i].life <= 0) slashArcs.splice(i, 1);
+      }
+      for (let i = afterimages.length - 1; i >= 0; i--) {
+        afterimages[i].life--;
+        if (afterimages[i].life <= 0) afterimages.splice(i, 1);
+      }
+      for (let i = floaters.length - 1; i >= 0; i--) {
+        floaters[i].y -= 0.95;
+        floaters[i].life--;
+        if (floaters[i].life <= 0) floaters.splice(i, 1);
+      }
+    }
+
+    function executeBossMove(move) {
+      if (!boss || boss.defeated) return;
+      const st = STAGES[stageIdx];
+      const dir = Math.sign((player.x + player.w / 2) - (boss.x + boss.w / 2)) || -1;
+
+      if (move === "icicle") {
+        const baseTarget = player.x + player.w / 2;
+        [-65, 0, 65].forEach((offset, idx) => {
+          const tx = Math.max(30, Math.min(W - 30, baseTarget + offset));
+          icicles.push({ x: tx, y: 78, vy: 2, warnTimer: 36 + idx * 8 });
+        });
+      } else if (move === "pendulum") {
+        projectiles.push({
+          x: boss.x + boss.w / 2,
+          y: groundY - 96,
+          baseY: groundY - 96,
+          r: 13,
+          vx: dir * 5.6,
+          vy: 0,
+          pendulum: true,
+          phase: 0,
+          color: "#fbbf24",
+          reflected: false
+        });
+        setTimeout(() => {
+          if (!boss || boss.defeated) return;
+          projectiles.push({
+            x: boss.x + boss.w / 2,
+            y: groundY - 26,
+            baseY: groundY - 26,
+            r: 13,
+            vx: dir * 6.2,
+            vy: 0,
+            pendulum: false,
+            color: "#f59e0b",
+            reflected: false
+          });
+        }, 240);
+      } else if (move === "beam") {
+        beams.push({
+          y: groundY - 30,
+          sweepVy: -0.75,
+          warnTimer: 78,
+          activeTimer: 22
+        });
+      } else if (move === "volley" || move === "orb") {
+        const count = stageIdx === 2 ? 2 : stageIdx === 1 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            if (!boss || boss.defeated) return;
+            projectiles.push({
+              x: boss.x + boss.w / 2,
+              y: groundY - (28 + (i % 2) * 58),
+              r: 12,
+              vx: dir * (stageIdx === 2 ? 5.8 : 5.4 + stageIdx * 0.7),
+              vy: 0,
+              color: st.accent,
+              reflected: false
+            });
+          }, i * 240);
+        }
+      } else if (move === "slam") {
+        if (boss.grounded) {
+          boss.vy = -14.2;
+          boss.grounded = false;
+          boss.dashVx = dir * 5.2;
+        }
+      } else if (move === "charge") {
+        boss.dashVx = dir * (stageIdx === 2 ? 13.5 : 13.8 + stageIdx * 1.5);
+        spawnParticles(boss.x + boss.w / 2, boss.y + boss.h * 0.6, [st.accent, "#ffffff"], 12, 1.2);
+      }
+    }
+
+    function drawSpeechBubble(cx, topY, text, borderColor = "#fde047") {
+      if (!text) return;
+      ctx.save();
+      ctx.font = "700 11px 'Plus Jakarta Sans', sans-serif";
+      const padX = 10;
+      const w = ctx.measureText(text).width + padX * 2;
+      const h = 24;
+      const x = Math.max(10, Math.min(W - w - 10, cx - w / 2));
+      const y = Math.max(76, topY - h - 10);
+
+      ctx.fillStyle = "rgba(15, 10, 32, 0.9)";
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 10);
+      ctx.fill();
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(text, x + w / 2, y + 15.5);
+      ctx.restore();
+    }
+
+    function drawStageBackground() {
+      const st = STAGES[stageIdx];
+      const parallax = player ? (player.x - W * 0.5) * 0.04 : 0;
+
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, st.skyTop);
+      sky.addColorStop(0.55, st.skyMid);
+      sky.addColorStop(1, st.skyBot);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      const moonX = W * 0.78 - parallax * 0.3;
+      const moonY = Math.min(125, H * 0.18);
+      const aura = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, 115);
+      aura.addColorStop(0, "rgba(254, 240, 138, 0.45)");
+      aura.addColorStop(1, "rgba(254, 240, 138, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 115, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fef9c3";
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let i = 0; i < 38; i++) {
+        const sx = (i * 173 + tick * 0.08 - parallax * 0.2 + W) % W;
+        const sy = (i * 97) % (groundY - 70);
+        const r = (Math.sin(tick * 0.05 + i) + 1.5) * 1.1;
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (stageIdx === 0) {
+        const auroraGrad = ctx.createLinearGradient(0, 50, W, 170);
+        auroraGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
+        auroraGrad.addColorStop(0.5, "rgba(52, 211, 153, 0.18)");
+        auroraGrad.addColorStop(1, "rgba(129, 140, 248, 0)");
+        ctx.fillStyle = auroraGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 130);
+        ctx.bezierCurveTo(W * 0.3, 60 + Math.sin(tick * 0.02) * 20, W * 0.7, 170 - Math.sin(tick * 0.02) * 20, W, 95);
+        ctx.lineTo(W, 185);
+        ctx.lineTo(0, 185);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(7, 14, 34, 0.65)";
+        for (let tx = -40; tx < W + 80; tx += 68) {
+          const px = tx - parallax * 0.8;
+          const th = 75 + ((tx * 13) % 45);
+          ctx.beginPath();
+          ctx.moveTo(px, groundY);
+          ctx.lineTo(px + 26, groundY - th);
+          ctx.lineTo(px + 52, groundY);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (stageIdx === 1) {
+        ctx.save();
+        ctx.translate(W * 0.28 - parallax * 0.5, groundY - 145);
+        ctx.rotate(tick * 0.006);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.16)";
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 82, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let g = 0; g < 8; g++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.16)";
+          ctx.fillRect(-6, -96, 12, 18);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "rgba(15, 7, 30, 0.55)";
+        for (let ax = 40; ax < W; ax += 190) {
+          const rx = ax - parallax * 0.9;
+          ctx.fillRect(rx, groundY - 120, 16, 120);
+          ctx.fillRect(rx + 64, groundY - 95, 16, 95);
+          ctx.fillRect(rx - 4, groundY - 126, 88, 12);
+        }
+      } else {
+        ctx.fillStyle = "rgba(18, 5, 28, 0.65)";
+        for (let bx = -20; bx < W + 80; bx += 110) {
+          const rx = bx - parallax * 0.7;
+          const bh = 85 + ((bx * 17) % 60);
+          ctx.fillRect(rx, groundY - bh, 85, bh);
+          ctx.beginPath();
+          ctx.moveTo(rx - 10, groundY - bh);
+          ctx.lineTo(rx + 42.5, groundY - bh - 22);
+          ctx.lineTo(rx + 95, groundY - bh);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        lanterns.forEach((ln) => {
+          ctx.save();
+          ctx.translate(ln.x, ln.y);
+          ctx.scale(ln.scale, ln.scale);
+          const lg = ctx.createRadialGradient(0, 0, 2, 0, 0, 22);
+          lg.addColorStop(0, "rgba(253, 224, 71, 0.5)");
+          lg.addColorStop(1, "rgba(251, 146, 60, 0)");
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#fb923c";
+          ctx.beginPath();
+          ctx.roundRect(-6, -8, 12, 16, 4);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      ambientFlakes.forEach((f) => {
+        ctx.fillStyle = stageIdx === 0 ? "rgba(255,255,255,0.75)" : "rgba(253,224,71,0.55)";
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = st.floorBody;
+      ctx.fillRect(0, groundY, W, H - groundY);
+
+      const trimGrad = ctx.createLinearGradient(0, groundY, W, groundY);
+      trimGrad.addColorStop(0, st.floorTop);
+      trimGrad.addColorStop(0.5, "#ffffff");
+      trimGrad.addColorStop(1, st.floorTop);
+      ctx.fillStyle = trimGrad;
+      ctx.fillRect(0, groundY, W, 5);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.07)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 55) {
+        ctx.beginPath();
+        ctx.moveTo(gx, groundY + 5);
+        ctx.lineTo(gx - 25, H);
+        ctx.stroke();
+      }
+    }
+
+    function drawShravaniCharacter(alpha = 1, overrideX = null, overrideY = null, overrideFacing = null) {
+      if (!player) return;
+      if (alpha === 1 && player.invuln > 0 && Math.floor(tick / 3) % 2 === 0) return;
+
+      const x = overrideX !== null ? overrideX : player.x;
+      const y = overrideY !== null ? overrideY : player.y;
+      const facing = overrideFacing !== null ? overrideFacing : player.facing;
+      const runCycle = player.grounded && Math.abs(player.vx) > 0.5 ? Math.sin(tick * 0.38) : 0;
+      const breathe = Math.sin(tick * 0.09) * 1.8;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      if (alpha === 1) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(x + player.w / 2, groundY + 2, 22, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.translate(x + player.w / 2, y + player.h / 2 + breathe);
+      ctx.scale(facing * player.squashX, player.squashY);
+
+      if (alpha === 1 && player.parryFlash > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(253, 224, 71, ${player.parryFlash / 14})`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 44, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const hairSway = Math.sin(tick * 0.16) * 4 - (player.vx * facing) * 0.9;
+      ctx.fillStyle = "#1c1218";
+      ctx.beginPath();
+      ctx.moveTo(-10, -24);
+      ctx.quadraticCurveTo(-26 + hairSway, -4, -22 + hairSway * 1.3, 24);
+      ctx.quadraticCurveTo(-8, 26, -4, 14);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath();
+      ctx.moveTo(-6, -4);
+      ctx.quadraticCurveTo(-28 + hairSway, 2, -32 + hairSway * 1.4, 16);
+      ctx.lineTo(-10, 14);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#1e1b2e";
+      ctx.save();
+      ctx.translate(-4, 16);
+      ctx.rotate(-runCycle * 0.45);
+      ctx.fillRect(-4, 0, 8, 20);
+      ctx.fillStyle = "#be123c";
+      ctx.fillRect(-4, 13, 9, 8);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(5, 16);
+      ctx.rotate(runCycle * 0.45);
+      ctx.fillStyle = "#27233b";
+      ctx.fillRect(-4, 0, 8, 20);
+      ctx.fillStyle = "#f43f5e";
+      ctx.fillRect(-4, 13, 9, 8);
+      ctx.restore();
+
+      ctx.fillStyle = "#312e81";
+      ctx.beginPath();
+      ctx.moveTo(-12, 8);
+      ctx.lineTo(12, 8);
+      ctx.lineTo(16, 20);
+      ctx.lineTo(-16, 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-15, 18);
+      ctx.lineTo(15, 18);
+      ctx.stroke();
+
+      const jacketGrad = ctx.createLinearGradient(0, -8, 0, 10);
+      jacketGrad.addColorStop(0, "#fb7185");
+      jacketGrad.addColorStop(1, "#be123c");
+      ctx.fillStyle = jacketGrad;
+      ctx.beginPath();
+      ctx.roundRect(-11, -7, 22, 17, 5);
+      ctx.fill();
+
+      ctx.fillStyle = "#fff1f2";
+      ctx.beginPath();
+      ctx.moveTo(-4, -7);
+      ctx.lineTo(4, -7);
+      ctx.lineTo(0, 5);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#fde2cc";
+      ctx.beginPath();
+      ctx.arc(1, -21, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#1e1b4b";
+      ctx.beginPath();
+      ctx.ellipse(7, -20, 2.8, 3.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(8, -21.5, 1.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(244, 63, 94, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(9, -15.5, 3.2, 1.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#881337";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(6, -15.5, 2.5, 0.1, Math.PI * 0.85);
+      ctx.stroke();
+
+      ctx.fillStyle = "#1c1218";
+      ctx.beginPath();
+      ctx.arc(0, -23, 15.2, Math.PI * 0.92, Math.PI * 2.12);
+      ctx.lineTo(13, -17);
+      ctx.lineTo(8, -23);
+      ctx.lineTo(3, -16);
+      ctx.lineTo(-2, -23);
+      ctx.lineTo(-8, -14);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.arc(-6, -27, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(8, 2);
+      let swordAngle = -0.45;
+      if (player.slashTimer > 0) {
+        swordAngle = player.comboStep === 1 ? -1.45 : player.comboStep === 2 ? 1.4 : 0.15;
+      }
+      ctx.rotate(swordAngle);
+
+      ctx.fillStyle = "#1e1b4b";
+      ctx.fillRect(-5, -2.5, 10, 5);
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.ellipse(6, 0, 3, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bladeGrad = ctx.createLinearGradient(8, 0, 46, 0);
+      bladeGrad.addColorStop(0, "#ffffff");
+      bladeGrad.addColorStop(0.6, "#bae6fd");
+      bladeGrad.addColorStop(1, "#f472b6");
+      ctx.fillStyle = bladeGrad;
+      ctx.beginPath();
+      ctx.moveTo(8, -3.5);
+      ctx.lineTo(42, -2.2);
+      ctx.lineTo(48, 0);
+      ctx.lineTo(42, 2.2);
+      ctx.lineTo(8, 3.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      if (player.eatingCake) {
+        ctx.fillStyle = "#fff1f2";
+        ctx.beginPath();
+        ctx.moveTo(12, -2);
+        ctx.lineTo(28, -9);
+        ctx.lineTo(28, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#f43f5e";
+        ctx.beginPath();
+        ctx.arc(24, -9, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      if (alpha === 1 && player.speechTimer > 0 && player.speech) {
+        drawSpeechBubble(x + player.w / 2, y, player.speech, "#fda4af");
+      }
+    }
+
+    function drawDetailedBoss() {
+      if (!boss || boss.defeated) return;
+      const stride = Math.abs(boss.vx) > 0.2 ? Math.sin(tick * 0.28) : 0;
+      const breathe = Math.sin(tick * 0.08) * 2.2;
+      const capeWave = Math.sin(tick * 0.14) * 6;
+      const x = boss.x;
+      const y = boss.y + breathe;
+      const cx = x + boss.w / 2;
+      const cy = y + boss.h / 2;
+      const facing = player.x < boss.x ? -1 : 1;
+
+      ctx.save();
+
+      // Ground Shadow
+      ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
+      ctx.beginPath();
+      ctx.ellipse(cx, groundY + 3, 40, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Attack Telegraph Aura
+      if (boss.telegraphTimer > 0) {
+        const warnGrad = ctx.createRadialGradient(cx, cy, 12, cx, cy, 88);
+        warnGrad.addColorStop(0, "rgba(253, 224, 71, 0.65)");
+        warnGrad.addColorStop(1, "rgba(244, 63, 94, 0)");
+        ctx.fillStyle = warnGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.translate(cx, cy);
+      ctx.scale(facing, 1);
+
+      if (boss.hurtFlash > 0) {
+        ctx.filter = "brightness(2.4)";
+      } else if (boss.stunTimer > 0) {
+        ctx.rotate(Math.sin(tick * 0.5) * 0.09);
+      }
+
+      if (stageIdx === 0) {
+        // ==================== BOSS 1: HUMANOID ANIME FROST CRYOMANCER ====================
+        // Flowing Icy Cloak
+        const cloakGrad = ctx.createLinearGradient(0, -28, 0, 58);
+        cloakGrad.addColorStop(0, "#0284c7");
+        cloakGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = cloakGrad;
+        ctx.beginPath();
+        ctx.moveTo(-12, -26);
+        ctx.quadraticCurveTo(-48 + capeWave, 14, -42 + capeWave, 58);
+        ctx.lineTo(14, 58);
+        ctx.closePath();
+        ctx.fill();
+
+        // Boots & Legs
+        ctx.save();
+        ctx.translate(-7, 24);
+        ctx.rotate(-stride * 0.35);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(-6, 0, 12, 34);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(-6, 20, 13, 14);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(8, 24);
+        ctx.rotate(stride * 0.35);
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(-6, 0, 12, 34);
+        ctx.fillStyle = "#7dd3fc";
+        ctx.fillRect(-6, 20, 13, 14);
+        ctx.restore();
+
+        // Anime Coat Torso
+        const coatGrad = ctx.createLinearGradient(0, -24, 0, 28);
+        coatGrad.addColorStop(0, "#1e293b");
+        coatGrad.addColorStop(1, "#0369a1");
+        ctx.fillStyle = coatGrad;
+        ctx.beginPath();
+        ctx.roundRect(-18, -22, 36, 48, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Fur Collar
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath();
+        ctx.ellipse(0, -22, 21, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Anime Head & Face
+        ctx.fillStyle = "#f8e4d4";
+        ctx.beginPath();
+        ctx.arc(2, -40, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Piercing Cyan Anime Eye
+        ctx.fillStyle = "#0284c7";
+        ctx.beginPath();
+        ctx.ellipse(9, -39, 3.4, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(10.2, -40.5, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Spiky Silver-Blue Anime Hair
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.arc(0, -43, 18, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.lineTo(22, -36);
+        ctx.lineTo(13, -41);
+        ctx.lineTo(7, -32);
+        ctx.lineTo(0, -40);
+        ctx.lineTo(-9, -30);
+        ctx.lineTo(-18, -36);
+        ctx.closePath();
+        ctx.fill();
+
+        // Floating Cryo-Staff & Frost Orb
+        const staffBob = Math.sin(tick * 0.14) * 4;
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(24, 52);
+        ctx.lineTo(28, -46 + staffBob);
+        ctx.stroke();
+
+        const orbGrad = ctx.createRadialGradient(28, -52 + staffBob, 2, 28, -52 + staffBob, 14);
+        orbGrad.addColorStop(0, "#ffffff");
+        orbGrad.addColorStop(0.5, "#38bdf8");
+        orbGrad.addColorStop(1, "rgba(56,189,248,0)");
+        ctx.fillStyle = orbGrad;
+        ctx.beginPath();
+        ctx.arc(28, -52 + staffBob, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+      } else if (stageIdx === 1) {
+        // ==================== BOSS 2: HUMANOID CLOCKWORK ALCHEMIST DUELIST ====================
+        // Astral Halo Gear behind Head
+        ctx.save();
+        ctx.translate(-2, -36);
+        ctx.rotate(tick * 0.035);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 28, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let g = 0; g < 6; g++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.fillStyle = "#fbbf24";
+          ctx.fillRect(-3, -33, 6, 7);
+        }
+        ctx.restore();
+
+        // Flowing Velvet & Gold Trench Coat
+        const capeGrad = ctx.createLinearGradient(0, -24, 0, 58);
+        capeGrad.addColorStop(0, "#581c87");
+        capeGrad.addColorStop(1, "#2e1065");
+        ctx.fillStyle = capeGrad;
+        ctx.beginPath();
+        ctx.moveTo(-14, -22);
+        ctx.quadraticCurveTo(-50 + capeWave, 16, -44 + capeWave, 58);
+        ctx.lineTo(18, 58);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Boots
+        ctx.save();
+        ctx.translate(-7, 24);
+        ctx.rotate(-stride * 0.35);
+        ctx.fillStyle = "#1e1b4b";
+        ctx.fillRect(-6, 0, 12, 34);
+        ctx.fillStyle = "#d97706";
+        ctx.fillRect(-6, 18, 13, 16);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(8, 24);
+        ctx.rotate(stride * 0.35);
+        ctx.fillStyle = "#312e81";
+        ctx.fillRect(-6, 0, 12, 34);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(-6, 18, 13, 16);
+        ctx.restore();
+
+        // Tailored Vest & Golden Sash
+        ctx.fillStyle = "#3b0764";
+        ctx.beginPath();
+        ctx.roundRect(-17, -22, 34, 46, 8);
+        ctx.fill();
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(-17, 6, 34, 6);
+
+        // Head & Monocle
+        ctx.fillStyle = "#fde6d2";
+        ctx.beginPath();
+        ctx.arc(2, -40, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Golden Eye + Monocle Rim
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.ellipse(9, -39, 3.3, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(9, -39, 6.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Wavy Auburn Anime Hair
+        ctx.fillStyle = "#7c2d12";
+        ctx.beginPath();
+        ctx.arc(0, -43, 18, Math.PI * 0.85, Math.PI * 2.12);
+        ctx.lineTo(19, -34);
+        ctx.lineTo(10, -41);
+        ctx.lineTo(3, -33);
+        ctx.lineTo(-6, -40);
+        ctx.lineTo(-17, -30);
+        ctx.closePath();
+        ctx.fill();
+
+        // Golden Clock-Hand Rapier
+        ctx.save();
+        ctx.translate(14, 4);
+        ctx.rotate(boss.telegraphTimer > 0 ? -0.55 : -0.15);
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.moveTo(6, -3);
+        ctx.lineTo(58, 0);
+        ctx.lineTo(6, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+      } else {
+        // ==================== BOSS 3: HUMANOID CRIMSON STARLIGHT KNIGHT ====================
+        // Royal Crimson Flowing Cape
+        const capeGrad = ctx.createLinearGradient(0, -28, 0, 60);
+        capeGrad.addColorStop(0, "#e11d48");
+        capeGrad.addColorStop(1, "#4c0519");
+        ctx.fillStyle = capeGrad;
+        ctx.beginPath();
+        ctx.moveTo(-14, -26);
+        ctx.quadraticCurveTo(-56 + capeWave, 14, -50 + capeWave, 60);
+        ctx.lineTo(16, 60);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Armored Greaves
+        ctx.save();
+        ctx.translate(-8, 24);
+        ctx.rotate(-stride * 0.35);
+        ctx.fillStyle = "#1f0926";
+        ctx.fillRect(-6, 0, 12, 34);
+        ctx.fillStyle = "#be123c";
+        ctx.fillRect(-7, 16, 14, 18);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(8, 24);
+        ctx.rotate(stride * 0.35);
+        ctx.fillStyle = "#2e1038";
+        ctx.fillRect(-6, 0, 12, 34);
+        ctx.fillStyle = "#f43f5e";
+        ctx.fillRect(-7, 16, 14, 18);
+        ctx.restore();
+
+        // Royal Knight Breastplate & Pauldrons
+        const armorGrad = ctx.createLinearGradient(0, -24, 0, 26);
+        armorGrad.addColorStop(0, "#881337");
+        armorGrad.addColorStop(0.5, "#3b0724");
+        armorGrad.addColorStop(1, "#e11d48");
+        ctx.fillStyle = armorGrad;
+        ctx.beginPath();
+        ctx.roundRect(-19, -24, 38, 48, 9);
+        ctx.fill();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Shoulder Pauldrons
+        ctx.fillStyle = "#9f1239";
+        ctx.beginPath();
+        ctx.arc(-18, -20, 10, 0, Math.PI * 2);
+        ctx.arc(18, -20, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Anime Knight Face
+        ctx.fillStyle = "#fde4cf";
+        ctx.beginPath();
+        ctx.arc(2, -41, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing Rose-Gold Eye
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.ellipse(9, -40, 3.4, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(10.2, -41.5, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flowing Dark-Crimson Anime Hair + Golden Diadem Crown
+        ctx.fillStyle = "#1c0a1a";
+        ctx.beginPath();
+        ctx.arc(0, -44, 18.5, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.lineTo(20, -35);
+        ctx.lineTo(11, -42);
+        ctx.lineTo(4, -33);
+        ctx.lineTo(-4, -41);
+        ctx.lineTo(-16, -32);
+        ctx.closePath();
+        ctx.fill();
+
+        // Golden Crown Circlet
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.moveTo(-14, -54);
+        ctx.lineTo(-8, -66);
+        ctx.lineTo(-1, -56);
+        ctx.lineTo(6, -68);
+        ctx.lineTo(13, -55);
+        ctx.lineTo(15, -50);
+        ctx.lineTo(-14, -50);
+        ctx.closePath();
+        ctx.fill();
+
+        // Starlight Greatsword
+        ctx.save();
+        ctx.translate(14, 2);
+        ctx.rotate(boss.telegraphTimer > 0 ? -0.95 : -0.35);
+        ctx.fillStyle = "#fde047";
+        ctx.fillRect(-4, -9, 7, 18);
+        const swordGrad = ctx.createLinearGradient(4, 0, 68, 0);
+        swordGrad.addColorStop(0, "#ffffff");
+        swordGrad.addColorStop(0.5, "#fda4af");
+        swordGrad.addColorStop(1, "#f43f5e");
+        ctx.fillStyle = swordGrad;
+        ctx.beginPath();
+        ctx.moveTo(4, -5);
+        ctx.lineTo(62, -3);
+        ctx.lineTo(70, 0);
+        ctx.lineTo(62, 3);
+        ctx.lineTo(4, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      if (boss.shieldWarnTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(251, 113, 133, 0.85)";
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 66 + Math.sin(tick * 0.6) * 4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (boss.shieldTimer > 0) {
+        ctx.save();
+        const shieldGrad = ctx.createRadialGradient(cx, cy, 24, cx, cy, 72);
+        shieldGrad.addColorStop(0, "rgba(244, 63, 94, 0.08)");
+        shieldGrad.addColorStop(1, "rgba(244, 63, 94, 0.55)");
+        ctx.fillStyle = shieldGrad;
+        ctx.strokeStyle = "#fda4af";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (boss.speechTimer > 0 && boss.speech) {
+        drawSpeechBubble(cx, y, boss.speech, STAGES[stageIdx].accent);
+      }
+    }
+
+    function drawRewardObject() {
+      if (!rewardObj) return;
+      const bob = rewardObj.opened ? 0 : Math.sin(tick * 0.1) * 4;
+      const x = rewardObj.x;
+      const y = rewardObj.y + bob;
+      const cx = x + rewardObj.w / 2;
+      const cy = y + rewardObj.h / 2;
+
+      ctx.save();
+      const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 78);
+      glow.addColorStop(0, "rgba(253, 224, 71, 0.58)");
+      glow.addColorStop(1, "rgba(253, 224, 71, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 78, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (rewardObj.type === "crate") {
+        const crateGrad = ctx.createLinearGradient(x, y, x, y + rewardObj.h);
+        crateGrad.addColorStop(0, "#b45309");
+        crateGrad.addColorStop(1, "#78350f");
+        ctx.fillStyle = crateGrad;
+        ctx.beginPath();
+        ctx.roundRect(x, y, rewardObj.w, rewardObj.h, 8);
+        ctx.fill();
+
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#e11d48";
+        ctx.fillRect(cx - 6, y + 2, 12, rewardObj.h - 4);
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(x + 6, y + rewardObj.h - 8, rewardObj.w - 12, 8);
+
+        ctx.fillStyle = "#fbcfe8";
+        ctx.beginPath();
+        ctx.roundRect(x + 8, y + 40, rewardObj.w - 16, 34, 6);
+        ctx.fill();
+        ctx.fillStyle = "#f43f5e";
+        ctx.fillRect(x + 8, y + 40, rewardObj.w - 16, 9);
+
+        ctx.fillStyle = "#fff1f2";
+        ctx.beginPath();
+        ctx.roundRect(x + 20, y + 16, rewardObj.w - 40, 24, 6);
+        ctx.fill();
+        ctx.fillStyle = "#fb7185";
+        ctx.fillRect(x + 20, y + 16, rewardObj.w - 40, 7);
+
+        if (rewardObj.cut) {
+          ctx.fillStyle = STAGES[2].skyBot;
+          ctx.fillRect(x + 12, y + 20, 20, 52);
+        }
+
+        [x + 30, cx, x + rewardObj.w - 30].forEach((kx, idx) => {
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(kx - 2.5, y + 3, 5, 13);
+          const fl = Math.sin(tick * 0.3 + idx) * 1.5;
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.ellipse(kx, y - 3 + fl * 0.3, 4, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      if (!rewardObj.opened && !cakeCutAnim) {
+        ctx.fillStyle = "#fde047";
+        ctx.font = "800 12px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(rewardObj.type === "crate" ? "▼ TAP TO OPEN" : "▼ CUT CAKE", cx, y - 12);
+      }
+
+      ctx.restore();
+    }
+
+    function drawEffects() {
+      afterimages.forEach((ai) => {
+        drawShravaniCharacter((ai.life / 10) * 0.45, ai.x, ai.y, ai.facing);
+      });
+
+      slashArcs.forEach((arc) => {
+        const alpha = arc.life / arc.maxLife;
+        const radius = arc.step === 2 ? 54 : 44;
+        ctx.save();
+        ctx.translate(arc.x, arc.y);
+        ctx.scale(arc.facing, arc.step === 1 ? -1 : 1);
+        ctx.strokeStyle = arc.step === 2 ? `rgba(56, 189, 248, ${alpha})` : `rgba(253, 224, 71, ${alpha})`;
+        ctx.lineWidth = (arc.step === 2 ? 9 : 7) * alpha;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(-10, 0, radius, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(244, 114, 182, ${alpha})`;
+        ctx.lineWidth = 3.5 * alpha;
+        ctx.beginPath();
+        ctx.arc(-6, 0, radius - 8, -Math.PI * 0.35, Math.PI * 0.35);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      pickups.forEach((pk) => {
+        const py = pk.y + Math.sin(pk.phase) * 6;
+        ctx.font = "22px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("💖", pk.x, py);
+      });
+
+      projectiles.forEach((p) => {
+        ctx.save();
+        const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.r + 7);
+        g.addColorStop(0, "#ffffff");
+        g.addColorStop(0.5, p.color);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r + 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      shockwaves.forEach((sw) => {
+        ctx.save();
+        ctx.fillStyle = STAGES[stageIdx].accent;
+        ctx.beginPath();
+        ctx.moveTo(sw.x - 14, groundY);
+        ctx.lineTo(sw.x, groundY - 26);
+        ctx.lineTo(sw.x + 14, groundY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+
+      icicles.forEach((ic) => {
+        ctx.save();
+        if (ic.warnTimer > 0) {
+          ctx.strokeStyle = "rgba(125, 211, 252, 0.55)";
+          ctx.setLineDash([5, 5]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ic.x, 76);
+          ctx.lineTo(ic.x, groundY);
+          ctx.stroke();
+
+          ctx.fillStyle = "#fde047";
+          ctx.font = "800 13px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("⚠️", ic.x, groundY - 8);
+        } else {
+          const icGrad = ctx.createLinearGradient(ic.x, ic.y - 30, ic.x, ic.y + 30);
+          icGrad.addColorStop(0, "#e0f2fe");
+          icGrad.addColorStop(1, "#0284c7");
+          ctx.fillStyle = icGrad;
+          ctx.beginPath();
+          ctx.moveTo(ic.x - 13, ic.y - 28);
+          ctx.lineTo(ic.x + 13, ic.y - 28);
+          ctx.lineTo(ic.x, ic.y + 30);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      beams.forEach((bm) => {
+        ctx.save();
+        if (bm.warnTimer > 0) {
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.85)";
+          ctx.setLineDash([10, 8]);
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, bm.y);
+          ctx.lineTo(W, bm.y);
+          ctx.stroke();
+        } else {
+          const bGrad = ctx.createLinearGradient(0, bm.y - 18, 0, bm.y + 18);
+          bGrad.addColorStop(0, "rgba(244, 63, 94, 0)");
+          bGrad.addColorStop(0.5, "#ffffff");
+          bGrad.addColorStop(1, "rgba(244, 63, 94, 0)");
+          ctx.fillStyle = bGrad;
+          ctx.fillRect(0, bm.y - 18, W, 36);
+          ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
+          ctx.fillRect(0, bm.y - 26, W, 52);
+        }
+        ctx.restore();
+      });
+
+      particles.forEach((pt) => {
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      floaters.forEach((ft) => {
+        ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(0,0,0,0.75)";
+        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      });
+    }
+
+    function loop() {
+      update();
+
+      ctx.save();
+      if (shake > 0) {
+        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      }
+
+      drawStageBackground();
+      drawRewardObject();
+      drawDetailedBoss();
+      drawShravaniCharacter(1);
+      drawEffects();
+
+      ctx.restore();
+      rafId = requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>
